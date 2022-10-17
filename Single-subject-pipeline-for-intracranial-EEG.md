@@ -1,12 +1,14 @@
 <a href="https://i.ibb.co/Q9YQg17/s38-ic84-spec.jpg"><img src="https://i.ibb.co/Q9YQg17/s38-ic84-spec.jpg" alt="Summary statistics of a highly-localized neuronal source decomposed by electroCUDA" width="800"/></a>
 <br><sub> Summary statistics of a highly-localized neuronal source decomposed by electroCUDA </sub>
 
-### Anatomical preprocessing
+# Anatomical preprocessing
 1. Process anatomical MRI in Freesurfer to reconstruct native & standardized cortical surfaces.
 2. Localize electrode position coordinates, correct postimplantation brain drift & align to cortical surface vertices
 3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc)
 
-### Initial EEG preprocessing for source separation (ICA by default)
+# EEG preprocessing
+
+## Preprocessing for source separation (ICA by default)
 4. Load raw EEG data & temporally align to task/behavioral events; concactenate runs/blocks if needed
 5. Identify irredeemably bad channels (empty, loose contact, etc)
 6. Robust detrend within runs (non-stationary denoising): first with a low-order polynomial on time-chunked data, then use a higher-order polynomial on entire run. Use aggressive thresholds to improve ICA decomposition.
@@ -18,7 +20,7 @@
 12. Reconstruct independent component (IC) timecourses from *raw* EEG data (no denoising or rereferencing)
 13. Identify non-neurogenic & pathological ICs with pre-trained classifer
 
-### Main EEG preprocessing
+## Main preprocessing
 14. Load raw EEG data & discard any channels excluded from ICA 
 15. Robust detrend within runs (same as step 6) using more conservative thresholds to preserve data fidelity 
 16. Robust average reference all channels (same as step 9)

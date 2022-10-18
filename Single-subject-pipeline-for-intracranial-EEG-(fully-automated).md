@@ -2,19 +2,29 @@
 <br><sub> Summary statistics of a highly-localized neuronal source decomposed by electroCUDA </sub>
 
 # Anatomical preprocessing
-1. Process anatomical MRI in Freesurfer to reconstruct native & standardized cortical surfaces.
-2. Localize electrode position coordinates, correct postimplantation brain drift & align to cortical surface vertices
-3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc)
+Anatomical preprocessing follows the iElvis pipeline with modifications iElvis ollows the Freesurfer-based
+
+1. Process anatomical MRI to reconstruct native & standardized cortical surfaces [all performed on Freesurfer/iElvis; no electroCUDA code]
+2. Localize electrode position coordinates, correct postimplantation brain drift & align coordinates to reconstructed cortical vertices [electroCUDA code based on iElvis]
+3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc) [electroCUDA code based on iElvis]
 
 # EEG preprocessing
 
-## Source separation
-The default source separation method is Independent Components Analysis (ICA), which isolates stationary sources of neurogenic activity, pathological activity (e.g. HFOs) & noise (e.g. EMG/EKG/blinks/powerline). However, ICA has poor isolation of non-stationary sources (e.g. channel-specific artifacts/impedance shifts/DC drift). Alternatively, both stationary & non-stationary noise can be isolated from neurogenic activity using Artifact Subspace Reconstruction (ASR) or Denoising Source Separation (DSS). Note that ASR/DSS are only suited for denoising channel data, as they don't isolate *between* neurogenic sources. ICA is suited for neural source separation in addition to channel data denoising.
+Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition). Data are never epoched during preprocessing & most analyses.
 
-4. Load raw EEG data & temporally align to task/behavioral events; concactenate runs/blocks if needed
-5. Identify irredeemably bad channels (empty, loose contact, etc)
-6. Robust detrend within runs (non-stationary denoising): first with a low-order polynomial on time-chunked data, then use a higher-order polynomial on entire run. Use aggressive thresholds to improve ICA decomposition.
-7. Identify remaining 'bad' channels with pre-trained classifier
+## Early-stage preprocessing
+1. Load raw EEG data & temporally align to task/behavioral events; concatenate runs/blocks if needed.
+2. Identify irredeemably bad channels (empty, loose contact, etc)
+3. Identify remaining 'bad' channels with pre-trained classifier
+4. Robust detrend each run: fit low-order polynomial to entire run to clean slow drifts (e.g. DC drift) & interpolate channel-specific artifacts (e.g. impedance pops)  
+9. Robust reference all channels to iterative mean of all remaining 'good' channels (including classifier results). Apply [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) at first iteration if previously-referenced & any further iterations where channels are rejected from reference.
+
+
+
+## Source separation
+The default source separation method is Independent Components Analysis (ICA), which isolates stationary sources of neurogenic activity, pathological activity (e.g. HFOs) & noise (e.g. EMG/EKG/blinks/powerline). However, ICA has poor isolation of non-stationary sources (e.g. channel-specific artifacts/impedance shifts/DC drift). Alternatively, both stationary & non-stationary noise can be isolated from neurogenic activity using Artifact Subspace Reconstruction (ASR) or Denoising Source Separation (DSS). Note that ASR/DSS are only suited for denoising channel data -- they don't isolate *between* neurogenic sources. ICA works well for neural source separation *and* channel denoising.
+
+
 8. Interpolate timepoints containing non-stationary & channel-specific noise
 9. Robust average reference all channels to iterative mean of all remaining 'good' channels. Apply [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) at first iteration (correct for any previous referencing) & any further iterations where channels are rejected from reference.
 10. Calculate data rank from all redeemable channels; if rank-deficient, exclude a 'bad' channel that contributes to rank-deficiency

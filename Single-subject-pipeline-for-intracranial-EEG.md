@@ -8,7 +8,9 @@
 
 # EEG preprocessing
 
-## Preprocessing for source separation (ICA by default)
+## Source separation
+The default source separation method is Independent Components Analysis (ICA), which isolates stationary sources of neurogenic activity, pathological activity (e.g. HFOs) & noise (e.g. EMG/EKG/blinks/powerline). However, ICA has poor isolation of non-stationary sources (e.g. channel-specific artifacts/impedance shifts/DC drift). Alternatively, both stationary & non-stationary noise can be isolated from neurogenic activity using Artifact Subspace Reconstruction (ASR) or Denoising Source Separation (DSS). Note that ASR/DSS are only suited for denoising channel data, as they don't isolate *between* neurogenic sources. ICA is suited for neural source separation in addition to channel data denoising.
+
 4. Load raw EEG data & temporally align to task/behavioral events; concactenate runs/blocks if needed
 5. Identify irredeemably bad channels (empty, loose contact, etc)
 6. Robust detrend within runs (non-stationary denoising): first with a low-order polynomial on time-chunked data, then use a higher-order polynomial on entire run. Use aggressive thresholds to improve ICA decomposition.
@@ -21,22 +23,28 @@
 13. Identify non-neurogenic & pathological ICs with pre-trained classifer
 
 ## Main preprocessing
+Less aggressive detrending & bad timepoint identification relative to source separation preprocessing
+
 14. Load raw EEG data & discard any channels excluded from ICA 
 15. Robust detrend within runs (same as step 6) using more conservative thresholds to preserve data fidelity 
 16. Robust average reference all channels (same as step 9)
 17. Reconstruct IC timecourses. This results in two EEG datasets: channel timecourses & IC timecourses
 18. Decide which dataset(s) you want to analyze: channels, ICs, or both. Apply forthcoming steps to dataset(s) of interest.
-19. Subtract non-neurogenic/pathological ICs from channel timecourses to remove stationary noise (**unless running ICA again in step 25**). Remaining neurogenic ICs should be isolated from stationary noise sources (epileptic oscillations, line noise, muscle noise, eye blinks, etc). However, ICA does not isolate non-stationary noise (impedence drift, channel pops, etc). Alternatively, ASR/DSS isolate both stationary & non-stationary noise *from* neurogenic activity at the expense of isolating *between* neurogenic sources. Thus, ASR/DSS are only suited for denoising channel data. ICA is suited for isolating distinct neural sources in addition to denoising.
+19. Subtract non-neurogenic/pathological ICs from channel timecourses to remove stationary noise (**unless running ICA again in step 25**). Subtracted channel data & neurogenic ICs should be isolated from stationary noise sources. If using ASR/DSS, subtracted channel data should be isolated from both stationary & non-stationary noise. 
 20. Robust detrend again (same as step 15) using even more conservative thresholds to reduce remaining non-stationary noise
-21. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later anlyses
+21. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses
 
-### Time-frequency decomposition
+## Time-frequency decomposition
+Morse wavelets are used by default as they account for unequal variance-covariance across frequencies. Frequency data are L1-normalized for 1/frequency decay.
+
 22. Load denoised dataset(s) but **don't** remove/interpolate bad timepoints identified in step 21
-23. Run continuous wavelet transform separately per run to avoid edge artifacts. This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest. Morse wavelets are used by default as they account for unequal variance-covariance across frequencies.
+23. Run continuous wavelet transform for the frequency range of interest (separately per run to avoid edge artifacts). This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest
 24. Identify noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each frequency/band for each channel/IC
 
-### Extra steps for analysis of high-frequency bands
-25. Run ICA again if analyzing high-frequency bands like [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) or gamma. High-freq ICA should use channel HFB timecourses *prior* to subtraction of non-neurogenic ICs to avoid rank deficiency. Use the original ICA weights as starting weights for high-freq ICA. This produces HFB-optimized ICs that retain some correspondance to the original ICs.
-- Standard ICA (e.g. step 11) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to 1/f frequency decay. In other words, lower frequencies have more variance than higher frequencies, which biases ICA towards lower-frequency activity. Running ICA again on HFB timecourses removes low-frequency variance, resulting in much better decomposition of HFB's neural sources.
-26. Subtract non-neurogenic/pathological ICs from channel HFB timecourses (step 19 but applied to HFB data only)
-27. Identify remaining noisy timepoints within HFB per channel/IC (step 24 but applied to HFB data only)
+## Extra steps for high-frequency bands
+This applies if analyzing gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands. ICA on full-spectrum EEG (step 11) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of field potentials. In other words, variance decreases at higher frequencies, which biases ICA towards lower-frequency activity (mostly delta, theta & alpha). Running ICA again on high-freq timecourses results in much better decomposition of high-frequency neural & noise sources.
+
+25. Run ICA again on channel data for HFB or gamma. Ensure channel data have NOT undergone subtraction of non-neurogenic/pathological ICs to avoid rank deficiency (i.e. make sure Step 19 was skipped). Use the full-spectrum ICA weights (from Step 11) as starting weights for high-freq ICA. This optimizes ICs for gamma or HFB while retaining some correspondence to full-spectrum ICs. 
+26. Using high-freq ICA, subtract non-neurogenic/pathological ICs from HFB/gamma channel data (step 19 but applied to HFB/gamma only)
+27. Using full-spectrum ICA, subtract non-neurogenic/pathological ICs from full-spectrum channel data (same as step 19)
+28. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 24 for HFB/gamma only)

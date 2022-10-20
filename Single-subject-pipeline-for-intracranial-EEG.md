@@ -12,7 +12,7 @@ Anatomical preprocessing follows the iElvis pipeline with modifications iElvis o
 
 Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition). Data are never epoched.
 
-## Early-stage preprocessing
+## Denoising
 1. Load raw EEG data & temporally align to task/behavioral events; concatenate runs/blocks if needed.
 2. Identify irredeemably bad channels (empty, loose contact, etc)
 3. Identify remaining 'bad' channels with pre-trained classifier
@@ -37,10 +37,11 @@ Morse wavelets are used by default as they account for unequal variance-covarian
 14. Run continuous wavelet transform for the frequency range of interest (separately per run to avoid edge artifacts). This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest
 15. Identify noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each frequency/band for each channel/IC
 
-## Extra steps for high-frequency bands
-This applies if analyzing gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands. ICA on full-spectrum EEG (step 11) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of field potentials. In other words, variance decreases at higher frequencies, which biases ICA towards lower-frequency activity (mostly delta, theta & alpha). Running ICA again on high-freq timecourses results in much better decomposition of high-frequency neural & noise sources.
+## Optional steps for gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands
+ICA on full-spectrum EEG (step 7) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of field potentials. Essentially, variance decreases at higher frequencies, resulting in decomposition bias for lower-frequency sources (mostly delta, theta & alpha). Running ICA again on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources.
 
 16. Run ICA again on channel data for HFB or gamma. Ensure channel data have NOT undergone subtraction of non-neurogenic/pathological ICs to avoid rank deficiency (i.e. make sure Step 10 was skipped). Use full-spectrum ICA weights (from Step 7) as initial weights for high-freq ICA. This optimizes ICs for gamma or HFB while retaining some correspondence to full-spectrum ICs. 
-17. Using high-freq ICA, subtract non-neurogenic/pathological ICs from HFB/gamma channel data (step 10 but applied to HFB/gamma only)
-18. Using full-spectrum ICA, subtract non-neurogenic/pathological ICs from full-spectrum channel data (step 19 can now be performed)
-19. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 15 for HFB/gamma only)
+17. Using high-freq ICA, subtract non-neurogenic/pathological ICs from HFB/gamma channel data (step 10 for HFB/gamma only)
+18. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 10 for HFB/gamma only)
+19. If interested in full-spectrum or lower-frequency activity, subtract non-neurogenic/pathological ICs from full-spectrum channel timecourses (step 10 can now be performed)
+20. If interested in lower-frequency channel activity, redo time-frequency decomposition of those freqs using output of previous step. Lower-frequency IC activity is not affected (already isolated from noise ICs)

@@ -46,4 +46,4 @@ ICA on full-spectrum recordings (step 9) is [biased towards lower frequencies](h
 16. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data (step 12 for HFB/gamma only)
 17. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 14 for HFB/gamma only)
 18. Finally do step 12 on full-spectrum channel datan
-19. If interested in lower-frequency bands, do/redo step 13-14 using cleaned full-spectrum channel data
+19. If interested in lower-frequency channel data, do/redo step 13-14 using cleaned full-spectrum channel data (no need to redo for IC data)

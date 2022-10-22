@@ -14,7 +14,7 @@ Directory structure per subjectID and task: `~/subjectID/task`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs are metadata for corresponding "x" matrices (e.g. number of channels/components, number of frames, sampling rate, frequency band(s), noisy frames, preprocessing history, subject info).
 - `psy_s[ID]_task.mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `nh100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
-- `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: metadata tables for independent components are stored in "n"
+- `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: metadata tables for independent components are stored in `n.ucNfo`
 
 Suffixes indicate ICA status and frequency band. Suffix order indicates order of preprocessing. Suffixes and frequencies are user-editable.
 - No suffix indicates channel-space data with no time-frequency decomposition 

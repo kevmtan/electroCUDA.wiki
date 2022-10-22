@@ -10,7 +10,7 @@
 ### Subject data
 
 Directory structure per subjectID and task: `~/subjectID/task`
-- `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. LFP or single-band data is 2D, while multi-frequency data is 3D. Indexed as: x(frame,channel) | x(frame,component) | x(frame,channel,frequency) | x(frame,component,frequency) 
+- `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. LFP or single-band data is 2D, while multi-frequency data is 3D. Indexed as: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs are metadata for corresponding "x" matrices (e.g. number of channels/components, number of frames, sampling rate, frequency band(s), noisy frames, preprocessing history, subject info).
 - `psy_s[ID]_task.mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `nh100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial

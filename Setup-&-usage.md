@@ -10,11 +10,12 @@
 ### Subject data
 
 Directory structure per subjectID and task: `~/subjectID/task`
-- `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. LFP or single-band data is 2D, while multi-frequency data is 3D. Indexed as: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
-- `n[suffix]_s[ID]_[task].mat` – "n" structs are metadata for corresponding "x" matrices (e.g. number of channels/components, number of frames, sampling rate, frequency band(s), noisy frames, preprocessing history, subject info).
+- `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. LFP or single-band data is 2D, while multi-frequency data is 3D.
+- "x" is indexed as: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
+- `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
 - `psy_s[ID]_task.mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `nh100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
-- `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: metadata tables for independent components are stored in `n.icNfo`
+- `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: independent component metadata are stored in `n.icNfo`
 
 Suffixes indicate ICA and frequency band. Suffix order indicates order of preprocessing. Suffixes and frequencies are user-editable.
 - `no suffix` – channel data without ICA denoising or time-frequency decomposition (full-spectrum field potentials)

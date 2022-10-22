@@ -10,7 +10,7 @@
 ### Subject data
 
 Files within `~/subjectID/task`:
-- `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. Field potential & single-band data is 2D while multi-frequency data is 3D:
+- `x[suffix]_s[ID]_[task].mat` – "x" matrices contain continuous timecourses for each channel or independent component. Field potential & single-band data is 2D while multi-frequency data is 3D:
 - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel metrics. NOTE: independent component metadata stored in `n.icNfo`

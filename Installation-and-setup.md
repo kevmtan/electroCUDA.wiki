@@ -44,7 +44,7 @@ Suffixes indicate data type (channels or independent components) & frequency ban
 - `a` – alpha band (8-13hz)
 - `b` – beta band (8-30hz)
 - `g` – gamma band (30-60hz)
-- `h` – high-frequency broadband data (60-180hz)
+- `h` – high-frequency broadband (60-180hz)
 
 For example, multi-frequency IC timecourses for subject 22's stroop task would be: `xif_s22_stroop.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
 

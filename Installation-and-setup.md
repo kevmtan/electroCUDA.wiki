@@ -29,7 +29,7 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 
 Files within `~/subjectID/task`:
 - `x[suffix]_s[ID]_[task].mat` – "x" matrices contain continuous timecourses for each channel or independent component. Field potential & single-band data is 2D while multi-frequency data is 3D:
-- Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
+    - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel metrics. NOTE: independent component metadata stored in `n.icNfo`
 - `psy_s[ID]_[task].mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling from original sampling rate creates a resampled "psy" table; new sampling rate appended in filename, e.g. `psy100_s22_stroop.mat`

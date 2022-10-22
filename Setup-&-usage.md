@@ -35,7 +35,7 @@ For example, multi-frequency IC timecourses for subject 22's stroop task would b
 Note: Freesurfer data is kept in Freesurfer's directory structure
 
 ## Included dependencies
-- CUDAICA - CUDA implementation of Infomax ICA (recompile binaries with your computer to optimize for your GPU/CPU/etc)
+- CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
 - NoiseTools - EEG preprocessing tools
 - iElvis - anatomical preprocessing for intracranial electrodes
 - ImaGIN bad channel classifier (need to train on your computer using provided training data)

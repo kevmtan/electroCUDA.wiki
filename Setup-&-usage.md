@@ -17,7 +17,7 @@ Directory structure per subjectID and task: `~/subjectID/task`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: independent component metadata are stored in `n.icNfo`
 
-Suffixes indicate data type (channels vs. independent components & frequency band). Multiple suffixes follow order of processing steps. Suffixes and frequencies are user-editable.
+Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes are in order of processing steps. Suffixes and frequencies are user-editable.
 - `no suffix` – channel data without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
 - `c` – channel data after removal of noise ICs ("x" contains channel timecourses denoised by ICA)
 - `i` – ICA data ("x" contains independent component timecourses)

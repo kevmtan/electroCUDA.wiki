@@ -34,10 +34,16 @@ For example, multi-frequency IC timecourses for subject 22's stroop task would b
 
 Note: Freesurfer data is kept in Freesurfer's directory structure
 
+## Included dependencies
+- CUDAICA - CUDA implementation of Infomax ICA (recompile binaries with your computer to optimize for your GPU/CPU/etc)
+- NoiseTools - EEG preprocessing tools
+- iElvis - anatomical preprocessing for intracranial electrodes
+- ImaGIN bad channel classifier (need to train on your computer using provided training data)
+- NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
+- GRAMM - statistical data visualizer
 
 ## Excluded dependencies
-- Matlab
-- CUDA
-- Freesurfer (anatimical preprocessing)
-- iElvis (anatomical preprocessing)
-- EEGLAB (required for ASR) 
+- Matlab - required for everything
+- CUDA - required for GPU acceleration
+- Freesurfer - required for anatomical preprocessing
+- EEGLAB - required for ASR

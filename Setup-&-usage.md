@@ -20,14 +20,16 @@ Files within `~/subjectID/task`:
 Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes are in order of processing steps. Suffixes and frequencies are user-editable.
 - `no suffix` – channel data without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
 - `c` – channel data after removal of noise ICs ("x" contains channel timecourses denoised by ICA)
-- `i` – ICA data ("x" contains independent component timecourses)
-- `f` – multi-frequency data ("x" is 3D with third dimension indicating frequency)
-- `d` – delta band data (1-4hz)
-- `t` – theta band data (4-8hz)
-- `a` – alpha band data (8-13hz)
-- `b` – beta band data (8-30hz)
-- `g` – gamma band data (30-60hz)
+- `i` – ICA data ("x" contains IC timecourses)
+- `f` – multi-frequency ("x" is 3D, see indexing above)
+- `d` – delta band (1-4hz)
+- `t` – theta band (4-8hz)
+- `a` – alpha band (8-13hz)
+- `b` – beta band (8-30hz)
+- `g` – gamma band (30-60hz)
 - `h` – high-frequency broadband data (60-180hz)
+
+For example, multi-frequency IC timecourses for subject 22's flanker task would be: `xif_s22_flanker.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_flanker.mat`
 
 Note: Freesurfer data is kept in Freesurfer's directory structure
 

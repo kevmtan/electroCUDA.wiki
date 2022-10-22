@@ -4,7 +4,7 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 - CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
 - NoiseTools - EEG preprocessing tools
 - iElvis - anatomical preprocessing for intracranial electrodes
-- ImaGIN bad channel classifier (need to train on your computer using provided training data)
+- ImaGIN bad channel classifier. Need to train on your computer using provided training data, see `~/electroCUDA/lib/imaGIN`
 - NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
 - GRAMM - statistical data visualizer
 

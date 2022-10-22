@@ -1,47 +1,49 @@
 <a href="https://i.ibb.co/Q9YQg17/s38-ic84-spec.jpg"><img src="https://i.ibb.co/Q9YQg17/s38-ic84-spec.jpg" alt="Summary statistics of a highly-localized neuronal source decomposed by electroCUDA" width="800"/></a>
 <br><sub> Summary statistics of a highly-localized neuronal source decomposed by electroCUDA </sub>
 
+Anatomical preprocessing first uses the iElvis Freesurfer pipeline before import to electoCUDA. EEG preprocesing & analysis is all performed in electroCUDA, which contains modified code from the cited packages/papers. Modifications involve hardware acceleration & other compute optimizations, along with feature enhancements & bug fixes.
+
 # Anatomical preprocessing
-Anatomical preprocessing follows the iElvis pipeline with modifications iElvis ollows the Freesurfer-based
+Anatomical preprocessing follows the [Freesurfer](https://surfer.nmr.mgh.harvard.edu/)-based [iElvis](https://doi.org/10.1016/j.jneumeth.2017.01.022) pipeline with modifications for additional features & improved compute performance. 
 
 1. Process anatomical MRI to reconstruct native & standardized cortical surfaces [all performed on Freesurfer/iElvis; no electroCUDA code]
-2. Localize electrode position coordinates, correct postimplantation brain drift & align coordinates to reconstructed cortical vertices [electroCUDA code based on iElvis]
+2. Initialize subject in electroCUDA. Anatomical data is kept in the Freesurfer directory structure.
+3. Localize electrode position coordinates, correct post-implantation brain drift & align coordinates to reconstructed cortical vertices [electroCUDA code based on iElvis]
 3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc) [electroCUDA code based on iElvis]
 
 # EEG preprocessing
 
-Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition). Data are never epoched.
+Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
 
 ## Denoising
 1. Load raw EEG data & temporally align to task/behavioral events; concatenate runs/blocks if needed.
 2. Identify irredeemably bad channels (empty, loose contact, etc)
-3. Identify remaining 'bad' channels with pre-trained classifier (ImaGIN)
-4. Robust detrend each run: fit low-order polynomial to entire run to clean slow drifts (e.g. DC drift) & interpolate channel-specific artifacts (e.g. impedance pops)  
-5. Robust reference all channels to iterative mean of all remaining 'good' channels (including classifier results). Apply [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) if already referenced before 1st iteration & any further iterations with new channel exclusions from the average reference.
-10. Clean data with artifact subspace reconstruction (ASR), which is a non-stationary denoising technique that subtracts bad PCA components across overlapping sliding windows. This cleans powerline noise, impedance drifts, noise bursts & channel-specific artifacts. In my experience ASR works best after detrending & average referencing but some use it as the first preprocessing step.
+3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified with feature extraction optimizations). NOTE: feature extraction modified for statistical robustness & compute performance.
+4. [Robust detrend](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5915520) to remove slow drifts (DC/impedance/etc). This fits a low-order polynomial on time windows (larger windows per iteration), then fits a high-order polynomial to entire run. Noisy timepoints are updated per iteration & excluded from model fitting. Above-threshold noise is interpolated using robust fitted model. NOTE: modified from paper to mitigate time window edge effects.
+5. Robust reference all channels to mean of remaining 'good' channels. This applies [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) if previous referencing is detected (most amplifiers reference during recording) at first iteration & any further iterations with new 'bad' channels excluded from reference calculation.
+6. Remove powerline noise with [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015). This uses adaptive heuristics to subtract PCA components with high powerline noise (50hz or 60hz depending on recording location) across time windows. In my experience this works best after detrending & referencing but before ASR.
+7. Remove non-stationary noise with [artifact subspace reconstruction (ASR)](https://pubmed.ncbi.nlm.nih.gov/30440615/). This uses adaptive heuristics to subtract 'noisy' PCA components across overlapping sliding windows. Heuristics find the 'cleanest' section of the recording to classify 'noisy' PCA components across sliding windows, updated per iteration. In my experience, ASR works best after detrend, referencing & line noise removal. However, some use it as the first preprocessing step.
 
 ## Source separation
-Independent Components Analysis (ICA) isolates stationary sources of neurogenic activity & noise (e.g. EMG/EKG/blinks/powerline/epileptic HFOs). Neurogenic activity is decomposed into maximally-independent neuronal sources, which should be isolated from each other & any remaining stationary noise sources. The ASR/ICA combination dramatically improves SNR & unmixes the sources of EEG signal: ideal for machine learning & information flow analyses.
+ICA transforms multi-channel recordings into independent components (ICs): constituent sources of neuronal activity & 'noise' (e.g. EMG/EKG/blinks/powerline). Neurogenic ICs should be maximally independent of each other & any remaining stationary noise sources. The ASR/ICA combination [improves SNR dramatically (7~13db)](https://doi.org/10.1093/texcom/tgaa046) & unmixes the EEG signal, which can noticeably improve subsequent statistical, machine learning & connectivity analyses.
 
-6. Calculate data rank from all redeemable channels. If rank-deficient (ASR almost always results in rank-deficiency), perform PCA using all redeemable channels to match data dimensionality and rank.
-7. Run ICA on the rank-sufficient data. channels. Include 'bad' but redeemable channels/PCA components to improve noise decomposition 
-8. Reconstruct independent component (IC) timecourses by applying transformation matrices to channel data. This results in two datasets: channel data & IC data -- apply further steps to dataset(s) of interest
-9. Identify bad ICs with pre-trained classifier (ImaGIN)
-10. Subtract bad ICs from channel data for stationary denoising. **SKIP THIS STEP if re-running ICA on these data** (e.g. high-frequency ICA). If only performing channel-space analyses, IC data can now be deleted 
-12. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses
+8. Calculate data rank from all redeemable channels. If rank-deficient (previous steps almost always result in rank-deficiency), perform dimensionality reduction via channel exclusion or PCA. First, electroCUDA heuristically identifies biggest contributors of rank-deficiency via perform leave-one-out permutations of channel exclusions. Exclude channels by order of rank contribution & bad channel ratings. If too many exclusions needed, keep all redeemable channels and instead run PCA to reduce dimensionality to rank. Note: PCA can worsen ICA decomposition so removing 1-2 'not-so-good' chans may be preferable.
+9. Run ICA on the rank-sufficient data (requires Nvidia GPU). Don't needlessly exclude 'bad' but redeemable channels as they improve noise decomposition. 
+10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. This results in two datasets: channel data & IC data.
+11. Identify bad ICs with ImaGIN classifier & electroCUDA heuristics. Heuristics examine variance-covariance between ICs & channels, an IC is considered 'bad' if highly-correlated with known 'bad' channels *and* scores poorly on hurst exponent & kurtosis.
+12. Denoise channel data by subtracting bad ICs from them. **SKIP THIS STEP if re-running ICA below** (e.g. high-frequency ICA). If only performing channel-space analyses, IC data can now be deleted. This step can be skipped if only performing IC-space analyses, as neurogenic ICs are already isolated from 'bad' ICs. 
 
 ## Time-frequency decomposition
-Morse wavelets are used by default as they account for unequal variance-covariance across frequencies. Frequency data are L1-normalized for 1/frequency decay.
+Morse wavelets are used by default as they account for unequal variance-covariance across frequencies. Resulting time-frequency data are L1-normalized for 1/frequency decay.
 
-13. Load denoised dataset(s) but **don't** remove/interpolate bad timepoints identified in previous steps
-14. Run continuous wavelet transform for the frequency range of interest (separately per run to avoid edge artifacts). This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest
-15. Identify noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each frequency/band for each channel/IC
+13. Load denoised dataset(s) & perform continuous wavelet transform over desired frequency range (separately per run to avoid edge artifacts). This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest
+14. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each band/frequency per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses.
 
 ## Optional steps for gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands
 ICA on full-spectrum EEG (step 7) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of field potentials. Essentially, variance decreases at higher frequencies, resulting in decomposition bias for lower-frequency sources (mostly delta, theta & alpha). Running ICA again on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources.
 
-16. Run ICA again on channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. make sure Step 10 was skipped). Use full-spectrum ICA weights (from Step 7) as initial weights for high-freq ICA. This optimizes ICs for gamma or HFB while retaining some correspondence to full-spectrum ICs. 
-17. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data (step 10 for HFB/gamma only)
-18. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 12 for HFB/gamma only)
-19. If interested in full-spectrum or lower-frequency activity, subtract 'bad' ICs from full-spectrum channel timecourses (step 10 can now be performed)
-20. If interested in channel timecourses of lower-frequency activity, redo time-frequency decomposition of those freqs using output of previous step. This doesn't apply to IC timecourses as they're already isolated from noise sources
+15. Run ICA again on channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. make sure Step 10 was skipped). Use full-spectrum ICA weights (from Step 7) as initial weights for high-freq ICA. This optimizes ICs for gamma or HFB while retaining some correspondence to full-spectrum ICs. 
+16. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data (step 12 for HFB/gamma only)
+17. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 13 for HFB/gamma only)
+18. Finally do step 12 on full-spectrum channel data
+19. Do step 13+ for any lower-frequency bands of interest.

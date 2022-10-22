@@ -21,17 +21,17 @@ GPU functionality can be disabled in most routines, as it requires an Nvidia CUD
 ### Code contributors
 electroCUDA borrows significant amounts of code from the following colleagues
 
-**Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
-- [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), Amy Daitch, Clara Sava-Segal, Serdar Akkol
+- **Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
+    - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), Amy Daitch, Clara Sava-Segal, Serdar Akkol
 
-**UCSD - [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
-- [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline), EEGLAB team
+- **UCSD - [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
+    - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline), EEGLAB team
 
-**PSL - [Laboratoire des Systèmes Perceptifs](http://iec-lsp.ens.fr/)**
-- [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
+- **PSL - [Laboratoire des Systèmes Perceptifs](http://iec-lsp.ens.fr/)**
+    - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
 
-**Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
-- Ying Yang, Kegan Landfair, Daniel Leeds
+- **Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
+    - Ying Yang, Kegan Landfair, Daniel Leeds
 
 
 

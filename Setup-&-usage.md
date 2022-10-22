@@ -1,13 +1,13 @@
-### Filestructure 
+## Filestructure 
 
-#### Git repository
+### Git repository
 - /bin - compiled binaries
 - /deps - source code for included dependencies
 - /lib - included libraries
 - /src - main source code 
 - /user - options & specifications per project (each user must edit)
 
-#### Subject data
+### Subject data
 
 Directory structure per subjectID and task: `~/subjectID/task`
 - `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. LFP or single-band data is 2D, while multi-frequency data is 3D. Indexed as: x(frame,channel) | x(frame,component) | x(frame,channel,frequency) | x(frame,component,frequency) 

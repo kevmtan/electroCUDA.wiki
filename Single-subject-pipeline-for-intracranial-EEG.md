@@ -31,7 +31,7 @@ ICA transforms multi-channel recordings into independent components (ICs): const
 9. Run ICA on the rank-sufficient data (requires Nvidia GPU). Don't needlessly exclude 'bad' but redeemable channels as they improve noise decomposition. 
 10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. This results in two datasets: channel data & IC data.
 11. Identify bad ICs with ImaGIN classifier & electroCUDA heuristics involving variance-covariance between ICs & channels. An IC is considered 'bad' using classifer results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation with known bad channels.
-12. Denoise channel data by subtracting 'bad' ICs from them via ICA backprojection. **SKIP THIS STEP if re-running ICA below** (e.g. high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
+12. Denoise channel data by subtracting 'bad' ICs from them via backprojection. **SKIP THIS STEP if re-running ICA below** (e.g. high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
 
 ## Time-frequency decomposition
 Morse wavelets are used by default as they account for unequal variance-covariance across frequencies. Resulting time-frequency data are L1-normalized for 1/frequency decay.

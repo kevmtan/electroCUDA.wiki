@@ -1,5 +1,6 @@
+## Dependencies
 
-## Included dependencies
+### Included dependencies
 You can remove packages that you already have from `~/electroCUDA/deps`
 - CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
 - NoiseTools - EEG preprocessing tools
@@ -8,11 +9,12 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 - NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
 - GRAMM - statistical data visualizer
 
-## Excluded dependencies
+### Excluded dependencies
 - Matlab - required for everything
 - CUDA - required for GPU acceleration
 - Freesurfer - required for anatomical preprocessing
 - EEGLAB - required for ASR
+
 
 ## Filestructure 
 

@@ -13,7 +13,7 @@ Files within `~/subjectID/task`:
 - `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. Field potential & single-band data is 2D while multi-frequency data is 3D:
 - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
-- `psy_s[ID]_task.mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `nh100_s22_stroop.mat`
+- `psy_s[ID]_task.mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `psy100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel indices. Note: independent component metadata are stored in `n.icNfo`
 
@@ -29,7 +29,7 @@ Suffixes indicate data type (channels or independent components) & frequency ban
 - `g` – gamma band (30-60hz)
 - `h` – high-frequency broadband data (60-180hz)
 
-For example, multi-frequency IC timecourses for subject 22's flanker task would be: `xif_s22_flanker.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_flanker.mat`
+For example, multi-frequency IC timecourses for subject 22's stroop task would be: `xif_s22_stroop.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_stroop.mat`
 
 Note: Freesurfer data is kept in Freesurfer's directory structure
 

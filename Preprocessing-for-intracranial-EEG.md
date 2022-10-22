@@ -12,10 +12,10 @@ Anatomical preprocessing follows the [Freesurfer](https://surfer.nmr.mgh.harvard
 3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc) [electroCUDA code based on iElvis]
 
 # EEG preprocessing
-- See main function: `~/electroCUDA/ec_preproc.m`
 Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
 
 ## Denoising
+- See main function: `~/electroCUDA/src/signal/ec_preproc.m`
 1. Load raw iEEG data & temporally align to task/behavioral events; concatenate runs/blocks if needed.
 2. Identify irredeemably bad channels (empty, loose contact, etc)
 3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified with feature extraction enhancements).
@@ -25,6 +25,8 @@ Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data
 7. Remove non-stationary noise with [artifact subspace reconstruction (ASR)](https://pubmed.ncbi.nlm.nih.gov/30440615/). This uses adaptive heuristics to subtract 'noisy' PCA components across overlapping sliding windows. Heuristics find the 'cleanest' section of the recording, which is used to classify 'noisy' PCA components across sliding windows, updated per iteration. In my experience, ASR works best after detrend, referencing & line noise removal. However, some use it as the first preprocessing step.
 
 ## Source decomposition
+- See main function: `~/electroCUDA/src/signal/ec_preprocICA.m`
+
 Use ICA to isolate unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/powerline). ICA transforms data into independent components (ICs) that represent stationary sources of the iEEG signal. Neurogenic ICs should be maximally independent of each other & any remaining noise sources. ASR-ICA is a complementary combination of non-stationary & stationary decomposition, resulting in [dramatically increased SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & improved source separation. This can noticeably improve subsequent statistical, machine learning & connectivity analyses.
 
 8. Prepare data for ICA. First, all redeemable chans are used to calculate data rank. If rank-deficient, perform dimensionality reduction via channel exclusion or PCA. Heuristics identify the biggest contributors of rank-deficiency via leave-one-out channel exclusion permutations. Required channel exclusions are determined by deficiency contribution, prioritizing worst-ranked bad channels. If too many exclusions are needed, keep all redeemable channels and instead run PCA. ICA data should have equal dimensionality and rank. Note: PCA can worsen ICA decomposition so channel exclusion is preferred if only 1-2 'not-so-good' chans are excluded. PCA preferred otherwise.
@@ -34,6 +36,8 @@ Use ICA to isolate unique sources of neuronal activity & noise (e.g. EMG/EKG/bli
 12. Denoise channel data by subtracting 'bad' ICs via channel backprojection. **SKIP THIS STEP if re-running ICA for HFB/gamma below** (high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
 
 ## Time-frequency decomposition
+- See main function: `~/electroCUDA/src/signal/ec_preprocTimeFreq.m`
+
 Morse wavelets are used by default as they account for unequal variance-covariance across frequencies. Resulting time-frequency data are L1-normalized for 1/frequency decay.
 
 13. Load denoised dataset(s) & perform continuous wavelet transform for desired frequency range (separately per run to avoid edge artifacts). This generates individual timecourses per frequency or mean timecourses within frequency band(s) of interest

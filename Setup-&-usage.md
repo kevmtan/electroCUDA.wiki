@@ -2,7 +2,7 @@
 
 ### Git repository
 - /bin - compiled binaries
-- /deps - source code for included dependencies
+- /deps - included dependencies
 - /lib - included libraries
 - /src - main source code 
 - /user - options & specifications per project (each user must edit)
@@ -28,3 +28,11 @@ Suffixes indicate ICA status and frequency band. Suffix order indicates order of
 - `h` – high-frequency broadband data (60-180hz)
 
 Note: Freesurfer data is kept in Freesurfer's directory structure
+
+
+## Excluded dependencies
+- Matlab
+- CUDA
+- Freesurfer (anatimical preprocessing)
+- iElvis (anatomical preprocessing)
+- EEGLAB (required for ASR) 

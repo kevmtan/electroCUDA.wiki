@@ -1,3 +1,18 @@
+
+## Included dependencies
+- CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
+- NoiseTools - EEG preprocessing tools
+- iElvis - anatomical preprocessing for intracranial electrodes
+- ImaGIN bad channel classifier (need to train on your computer using provided training data)
+- NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
+- GRAMM - statistical data visualizer
+
+## Excluded dependencies
+- Matlab - required for everything
+- CUDA - required for GPU acceleration
+- Freesurfer - required for anatomical preprocessing
+- EEGLAB - required for ASR
+
 ## Filestructure 
 
 ### Git repository
@@ -33,17 +48,3 @@ Suffixes indicate data type (channels or independent components) & frequency ban
 For example, multi-frequency IC timecourses for subject 22's stroop task would be: `xif_s22_stroop.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
 
 Note: Freesurfer data is kept in Freesurfer's directory structure
-
-## Included dependencies
-- CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
-- NoiseTools - EEG preprocessing tools
-- iElvis - anatomical preprocessing for intracranial electrodes
-- ImaGIN bad channel classifier (need to train on your computer using provided training data)
-- NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
-- GRAMM - statistical data visualizer
-
-## Excluded dependencies
-- Matlab - required for everything
-- CUDA - required for GPU acceleration
-- Freesurfer - required for anatomical preprocessing
-- EEGLAB - required for ASR

@@ -1,4 +1,4 @@
-**Wiki is under construction!**
+!!! -- Wiki is under construction --- !!!
 
 ## [[Installation and setup]]
 - Main page: *[[installation and setup]]*

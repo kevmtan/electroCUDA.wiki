@@ -14,7 +14,7 @@ Files within `~/subjectID/task`:
 - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel metrics. NOTE: independent component metadata stored in `n.icNfo`
-- `psy_s[ID]_[task].mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after [suffix], e.g. `psy100_s22_stroop.mat`
+- `psy_s[ID]_[task].mat` - "psy" tables contain task & behavioral data aligned to each frame of "x". Note: resampling makes new "psy" matrices with new sampling rate appended after "psy", e.g. `psy100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
 
 

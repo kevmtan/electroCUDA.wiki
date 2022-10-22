@@ -8,5 +8,5 @@ GPU functionality can be disabled in most routines, as it requires an Nvidia CUD
 
 ## [Setup & usage](https://github.com/kevmtan/electroCUDA/wiki/Setup-&-usage)
 
-## Single-subject pipelines
-- [[Single-subject pipeline for intracranial EEG]]
+## Preprocessing pipelines
+- [[Preprocessing for intracranial EEG]]

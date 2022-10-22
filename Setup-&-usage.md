@@ -9,7 +9,7 @@
 
 ### Subject data
 
-Directory structure per subjectID and task: `~/subjectID/task`
+Files within `~/subjectID/task`:
 - `x[suffix]_s[ID]_[task].mat` – "x" matrices are continuous timecourses across channels or independent components. Field potential & single-band data is 2D while multi-frequency data is 3D:
 - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices

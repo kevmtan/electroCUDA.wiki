@@ -12,7 +12,7 @@ Anatomical preprocessing follows the [Freesurfer](https://surfer.nmr.mgh.harvard
 3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc) [electroCUDA code based on iElvis]
 
 # EEG preprocessing
-
+- See main function: `~/electroCUDA/ec_preproc.m`
 Unlike most EEG toolboxes, all preprocessing is performed on continuous EEG data, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
 
 ## Denoising

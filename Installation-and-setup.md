@@ -1,6 +1,6 @@
 
 ## Included dependencies
-You can remove from dependencies folder if you have these already
+You can remove packages that you already have from `~/electroCUDA/deps`
 - CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
 - NoiseTools - EEG preprocessing tools
 - iElvis - anatomical preprocessing for intracranial electrodes

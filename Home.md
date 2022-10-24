@@ -29,7 +29,7 @@ electroCUDA uses lots of code & algorithmic concepts from the following colleagu
 - **UCSD - [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
     - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline), EEGLAB team
 
-- **PSL - [Laboratoire des Systèmes Perceptifs](http://iec-lsp.ens.fr/)**
+- **École normale supérieure - [Laboratoire des Systèmes Perceptifs](http://iec-lsp.ens.fr/)**
     - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
 
 - **Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**

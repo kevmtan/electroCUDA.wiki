@@ -28,7 +28,7 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 ### Subject data
 
 Files within `~/subjectID/task`:
-- `x[suffix]_s[ID]_[task].mat` – "x" matrices contain continuous timecourses for each channel or independent component. Field potential & single-band data is 2D while multi-frequency data is 3D:
+- `x[suffix]_s[ID]_[task].mat` – "x" matrices contain continuous timecourses for each channel or independent component. Field potential & single-band data is 2D while spectral (multi-freq) data is 3D:
     - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices
 - `chNfo_s[ID].mat` – "chNfo" tables contain metadata per channel. `chNfo.bad` is a nested table of bad channel metrics. NOTE: independent component metadata stored in `n.icNfo`
@@ -37,17 +37,17 @@ Files within `~/subjectID/task`:
 
 
 Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes are in order of processing steps. Suffixes and frequencies are user-editable.
-- `no suffix` – channel data without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
-- `c` – channel data after removal of noise ICs ("x" contains channel timecourses denoised by ICA)
-- `i` – ICA data ("x" contains IC timecourses)
-- `f` – multi-frequency ("x" is 3D, see indexing above)
-- `d` – delta band (1-4hz)
-- `t` – theta band (4-8hz)
-- `a` – alpha band (8-13hz)
-- `b` – beta band (8-30hz)
-- `g` – gamma band (30-60hz)
-- `h` – high-frequency broadband (60-180hz)
+- `no suffix` – channel timecourses without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
+- `c` – channel timecourses denoised by ICA (channel data subtracted by 'noisy' ICs)
+- `i` – independent component (IC) timecourses 
+- `s` – multiple spectral frequencies (3D matrix, see indexing above)
+- `d` – delta band (1-4hz mean)
+- `t` – theta band (4-8hz mean)
+- `a` – alpha band (8-13hz mean)
+- `b` – beta band (8-30hz mean)
+- `g` – gamma band (30-60hz mean)
+- `h` – high-frequency broadband (60-180hz mean)
 
-For example, multi-frequency IC timecourses for subject 22's stroop task would be: `xif_s22_stroop.mat`. Channel timecourses of cleaned theta activity would be: `xct_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
+For example, channel timecourses of denoised theta activity would be: `xct_s22_stroop.mat`. Spectral (multi-freq) IC timecourses for subject 22's stroop task would be: `xis_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
 
 Note: Anatomical data is kept in Freesurfer's directory structure

@@ -14,7 +14,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - GRAMM - statistical data visualizer
 
 ### Excluded dependencies
-- Matlab - required for everything
+- Matlab - required for everything (hope to implement in Julia for far future)
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox

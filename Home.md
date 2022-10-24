@@ -24,16 +24,16 @@ GPU functionality can be disabled in most routines, as it requires an Nvidia CUD
 electroCUDA uses lots of code & algorithmic concepts from the following colleagues:
 
 - **Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
-    - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), Amy Daitch, Clara Sava-Segal, Serdar Akkol
+    - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ), Clara Sava-Segal, Serdar Akkol
 
 - **UCSD - [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
-    - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline), EEGLAB team
+    - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline) & EEGLAB team
 
-- **École normale supérieure - [Laboratoire des Systèmes Perceptifs](http://iec-lsp.ens.fr/)**
+- **École normale supérieure - [Laboratoire des Systèmes Perceptifs](https://lsp.dec.ens.fr/fr)**
     - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
 
 - **Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
-    - Ying Yang, Kegan Landfair, Daniel Leeds
+    - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), Kegan Landfair, [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/)
 
 ### Funding
 I am grateful for public financial support from the United States. This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604
@@ -48,5 +48,5 @@ This code is intended for research purposes only and is not for clinical or medi
 
 Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to the content herein.
 
-The content of this repository is provided "as is" without any express or implied warranties. In no event shall the authors and contributors of content herein be liable for any direct, indirect, incidental, special, exemplary or consequential damages or adverse outcomes related in any way to the use of this content. Any use of the content herein implies acceptance of these terms.
+THE CONTENT OF THIS REPOSITORY IS PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES. IN NO EVENT SHALL THE AUTHORS AND CONTRIBUTORS OF CONTENT HEREIN BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES OR ADVERSE OUTCOMES RELATED IN ANY WAY TO THE USE OF THIS CONTENT. ANY USE OF THE CONTENT HEREIN IMPLIES ACCEPTANCE OF THESE TERMS.
 

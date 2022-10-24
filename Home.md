@@ -40,7 +40,7 @@ I am grateful for public financial support from the United States. This work was
 
 ## Legal
 
-electroCUDA is free and open-source under GNU GPLv3.
+electroCUDA is free and open-source under GNU GPL 3.0
 
 Distribution and use of this software under GNU GPL is fully compliant with United States federal mandates and University of California intellectual property policy.
 

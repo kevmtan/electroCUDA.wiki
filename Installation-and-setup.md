@@ -1,5 +1,5 @@
 ## Development environment
-**SOFTWARE:** Ubuntu 22.04, Matlab 2022b & CUDA 11.8. **HARDWARE:** AMD Epyc Milan 24c/48t, Nvidia RTX3060 12gb & DDR4 ECC RAM 256gb. Default electroCUDA settings are optimized for the above environment, adjust accordingly.
+Ubuntu 22.04, Matlab 2022b & CUDA 11.8 running on AMD Epyc Milan 24c/48t, Nvidia RTX3060 12gb & DDR4 ECC RAM 256gb. Default electroCUDA settings are optimized for the above environment, adjust accordingly.
 
 ## Dependencies
 

@@ -21,7 +21,7 @@ GPU functionality can be disabled in most routines, as it requires an Nvidia CUD
 ## Acknowledgements
 
 ### Code contributors
-electroCUDA borrows significant amounts of code from the following colleagues
+electroCUDA uses lots of code & algorithmic concepts from the following colleagues:
 
 - **Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
     - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), Amy Daitch, Clara Sava-Segal, Serdar Akkol

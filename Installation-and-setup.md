@@ -17,7 +17,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 
 ### Excluded dependencies
 These have to be installed yourself and are not included in repository
-- Matlab - required for everything (hope to implement in Julia for far future)
+- Matlab - required for everything (sorry)
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox

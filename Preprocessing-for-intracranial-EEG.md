@@ -27,7 +27,7 @@ Unlike most EEG/iEEG toolboxes, all preprocessing is performed on continuous tim
 ## Source decomposition
 - See main function: `~/electroCUDA/src/signal/ec_preprocICA.m`
 
-ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/powerline). ICA transforms multichannel data into independent components (ICs) that represent constituent sources of recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. In our experience using mixed subdural & depth recordings, neurogenic ICs are often ultra-focal (localized to 1-2 electrodes) with occasional 'network-like' ICs that resemble canonical cross-regional functional networks. Artifactual ICs tend be localized in 'bad' channel(s) -- yes circular -- or along specific electrode arrays (e.g. hardware noise in a specific grid).
+ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/powerline). ICA transforms multichannel data into independent components (ICs) that represent constituent sources of recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. Most neurogenic iEEG ICs are highly focal (1-2 electrodes) with occasional 'network-like' cross-regional ICs.
 
 ASR-ICA is a complementary combination of non-stationary & stationary decomposition, resulting in [dramatically increased SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & greater source separation. This can noticeably improve subsequent statistical, machine learning & connectivity analyses.
 

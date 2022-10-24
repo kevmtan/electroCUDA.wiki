@@ -14,6 +14,10 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 
 ### Excluded dependencies
 - Matlab - required for everything
+    - Statistics & Machine Learning Toolbox
+    - Signal Processing Toolbox
+    - Wavelet Toolbox
+    - Parallel Computing Toolbox
 - CUDA - required for GPU acceleration
 - Freesurfer - required for anatomical preprocessing
 - EEGLAB - required for ASR

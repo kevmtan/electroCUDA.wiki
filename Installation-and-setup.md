@@ -47,7 +47,7 @@ Files within `~/subjectID/task`:
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
 
 
-Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes are in order of processing steps. Suffixes and frequencies are user-editable.
+Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes kept in order of processing steps. Suffixes and frequencies are user-editable.
 - `no suffix` – channel timecourses without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
 - `c` – channel timecourses denoised by ICA (channel data subtracted by 'noisy' ICs)
 - `i` – independent component (IC) timecourses 

@@ -14,10 +14,12 @@ Anatomical preprocessing follows the [Freesurfer](https://surfer.nmr.mgh.harvard
 # iEEG preprocessing
 Unlike most EEG/iEEG toolboxes, all preprocessing is performed on continuous timecourses, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
 
+This pipeline uses ASR-ICA, a complementary combination of non-stationary & stationary decomposition that [dramatically increases SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & enhances source separation. This can noticeably improve subsequent statistical, machine learning & connectivity analyses.
+
 ## Denoising
 - See main function: `~/electroCUDA/src/signal/ec_preproc.m`
 1. Load raw iEEG data & align psychophysics data (task/behavioral events); multiple runs/blocks are concatenated but no epoching.
-2. Identify irredeemably bad channels (empty, loose contact, etc) - this is the only manual step. Use clinician notes, etc. 
+2. Identify irredeemably bad channels (empty, loose contact, etc) - check physician/experimenter notes & enter any irredeemable chans, this guides heuristics
 3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified with feature extraction enhancements).
 4. [Robust detrend](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5915520) within-run to remove slow drifts (DC/impedance/etc). This fits a low-order polynomial on time windows (larger windows per iteration), then fits a high-order polynomial to entire run. Noisy timepoints are updated per iteration & excluded from model fitting. Above-threshold noise is interpolated using robust fitted model.
 5. Robust reference all channels to mean of remaining 'good' channels. This applies [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) if previous referencing is detected (most amplifiers reference during recording) at first iteration & any further iterations with new 'bad' channels excluded from reference calculation.
@@ -27,9 +29,7 @@ Unlike most EEG/iEEG toolboxes, all preprocessing is performed on continuous tim
 ## Source decomposition
 - See main function: `~/electroCUDA/src/signal/ec_preprocICA.m`
 
-ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/powerline). ICA transforms multichannel data into independent components (ICs) that represent constituent sources of the recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. Most neurogenic iEEG ICs are highly focal (1-2 electrodes) with occasional 'network-like' cross-regional ICs.
-
-ASR-ICA is a complementary combination of non-stationary & stationary decomposition, resulting in [dramatically increased SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & greater source separation. This can noticeably improve subsequent statistical, machine learning & connectivity analyses.
+ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/powerline). ICA transforms multichannel data into independent components (ICs) that represent constituent sources of the recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. Most neurogenic iEEG ICs are highly focal (1-2 electrodes) with occasional 'network-like' cross-regional ICs. Artifactual ICs tend to be localized to known bad channel(s) or specific electrode arrays (e.g. grid-specific noise). 
 
 8. Prepare data for ICA using all redeemable channels. If rank deficiency is detected, dimensionality reduction is performed using channel exclusion or PCA. Heuristics calculate rank-deficiency contribution via leave-one-channel-out permutations and determine required channel exclusions, prioritized by worst-ranked bad channels. If too many exclusions are needed, all redeemable channels are kept & PCA is performed instead. Note: PCA can worsen ICA decomposition so channel exclusion is preferred if only 1-2 'not-so-good' chans need excluding. Otherwise, PCA is preferred.
 9. Run ICA on the rank-sufficient data (dimensionality can't exceed rank). Besides prior step, don't exclude 'bad' but redeemable channels as they improve noise decomposition. 

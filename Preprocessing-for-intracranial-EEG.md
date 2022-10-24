@@ -19,7 +19,7 @@ This pipeline uses ASR-ICA, a complementary combination of non-stationary & stat
 ## Denoising
 - See main function: `~/electroCUDA/src/signal/ec_preproc.m`
 1. Load raw iEEG data & align psychophysics data (task/behavioral events); multiple runs/blocks are concatenated but no epoching.
-2. Identify irredeemably bad channels (empty, loose contact, etc) - check physician/experimenter notes & enter any irredeemable chans, this guides heuristics
+2. Identify irredeemably bad channels (empty, loose contact, etc) - check physician/experimenter notes & enter known irredeemable chans to guide heuristics
 3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified with feature extraction enhancements).
 4. [Robust detrend](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5915520) within-run to remove slow drifts (DC/impedance/etc). This fits a low-order polynomial on time windows (larger windows per iteration), then fits a high-order polynomial to entire run. Noisy timepoints are updated per iteration & excluded from model fitting. Above-threshold noise is interpolated using robust fitted model.
 5. Robust reference all channels to mean of remaining 'good' channels. This applies [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) if previous referencing is detected (most amplifiers reference during recording) at first iteration & any further iterations with new 'bad' channels excluded from reference calculation.

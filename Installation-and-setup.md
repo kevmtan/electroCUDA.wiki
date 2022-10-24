@@ -8,6 +8,8 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - CUDAICA - Infomax ICA implemented in CUDA. Precompiled binaries included but you should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations, especially on Intel systems.
 - AMICA - Adaptive Mixture ICA, nonstationary ICA method.
 - NoiseTools - EEG preprocessing tools
+- Zapline Plus - adaptive powerline denoising for EEG
+- Artifact Subspace Reconstruction (ASR) - adaptive nonstationary denoising for EEG
 - iELVis - anatomical preprocessing for intracranial electrodes
 - ImaGIN - only includes bad channel classifier. Need to train on your machine using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 - NeuralAct - intracranial electrode activity interpolated onto Freesurfer cortical meshes

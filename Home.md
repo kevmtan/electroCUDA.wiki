@@ -16,6 +16,8 @@ GPU functionality can be disabled in most routines, as it requires an Nvidia CUD
 
 ## Group analyses
 
+## Visualization 
+
 ## Acknowledgements
 
 ### Code contributors

@@ -42,11 +42,10 @@ I am grateful for public financial support from the United States. This work was
 
 electroCUDA is free and open-source under GNU GPL 3.0
 
-Distribution and use of this software under GNU GPL is fully compliant with United States federal mandates and University of California intellectual property policy.
+Use and distribution of this software under GNU GPL is fully compliant with United States federal mandates and University of California intellectual property policy.
 
 This code is intended for research purposes only and is not for clinical or medical use.
 
 Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to the content herein.
 
 THE CONTENT OF THIS REPOSITORY IS PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES. IN NO EVENT SHALL THE AUTHORS AND CONTRIBUTORS OF CONTENT HEREIN BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES OR ADVERSE OUTCOMES RELATED IN ANY WAY TO THE USE OF THIS CONTENT. ANY USE OF THE CONTENT HEREIN IMPLIES ACCEPTANCE OF THESE TERMS.
-

@@ -40,7 +40,7 @@ ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/blinks/po
 ## Time-frequency decomposition
 - See main function: `~/electroCUDA/src/signal/ec_preprocTimeFreq.m`
 
-Morse wavelets are used by default as they account for unequal variance-covariance across frequencies, which uses L1-norm to correct the 1/frequency decay of neuronal field potentials. Preformed within-run to avoid edge artifacts.
+Continuous wavelet transforms with Morse wavelets are the default, as they account for unequal variance-covariance across frequencies & apply L1-norm to correct the 1/frequency decay of neuronal field potentials. Preformed within-run to avoid edge artifacts.
 
 13. Load denoised dataset(s) & perform continuous wavelet transform for desired frequency range. This generates individual timecourses per frequency or mean timecourses within frequency band of interest (repeat for each desired band)
 14. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each band/frequency per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses.

@@ -36,7 +36,7 @@ electroCUDA uses lots of code & algorithmic concepts from the following colleagu
     - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), Kegan Landfair, [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/)
 
 ### Funding
-I am grateful for public financial support from the United States. This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604
+This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604
 
 ## Legal
 

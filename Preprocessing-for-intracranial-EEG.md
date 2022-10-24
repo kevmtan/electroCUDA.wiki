@@ -33,7 +33,7 @@ Use ICA to isolate unique sources of neuronal activity & noise (e.g. EMG/EKG/bli
 9. Run ICA on the rank-sufficient data. Besides prior step, don't exclude 'bad' but redeemable channels as they improve noise decomposition. 
 10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. IC indices are ordered from highest-to-lowest variance. IC names indicate highest-correlated iEEG channel with no repetitions. You now have two datasets: channel data and IC data.
 11. Identify bad ICs with ImaGIN. This uses electroCUDA heuristics involving classifer results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation/covariance with known bad channels.
-12. Denoise channel data by subtracting 'bad' ICs via channel backprojection. **SKIP THIS STEP if re-running ICA for HFB/gamma below** (high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
+12. Remove stationary noise from channel data by subtracting 'bad' ICs via backprojection. **SKIP THIS STEP if re-running ICA for HFB/gamma below** (high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
 
 ## Time-frequency decomposition
 - See main function: `~/electroCUDA/src/signal/ec_preprocTimeFreq.m`
@@ -44,10 +44,10 @@ Morse wavelets are used by default as they account for unequal variance-covarian
 14. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each band/frequency per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses.
 
 ## Optional steps for gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands
-ICA on full-spectrum recordings (step 9) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of field potentials, which reduces variance at higher frequencies. Thus, lower-frequency activity (delta, theta & alpha) has greater influence on ICA decomposition. Re-running ICA on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources (especially with electroCUDA's L1-normed frequency transforms)
+ICA on full-spectrum recordings (step 9) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of neuronal field potentials, which reduces variance at higher frequencies. Thus, lower-frequency activity (mostly delta, theta & alpha) has greatest influence on ICA decomposition. Re-running ICA on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources (especially with L1-normed frequency transforms; default in electroCUDA)
 
-15. Rerun ICA using channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. make sure Step 12 was skipped). Use full-spectrum ICA weights (from Step 9) as initial weights for high-freq ICA. This optimizes ICs for HFB/gamma while retaining some correspondence to full-spectrum ICs. 
-16. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data (step 12 for HFB/gamma only)
+15. Rerun ICA using channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. make sure Step 12 was skipped). Full-spectrum ICA weights (from Step 9) as initial weights for high-freq ICA decomposition. This produces ICs optimized for HFB/gamma dynamics by building off earlier full-spectrum ICA decomposition. 
+16. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data for stationary denoising (step 12 for HFB/gamma only)
 17. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 14 for HFB/gamma only)
-18. Finally do step 12 on full-spectrum channel datan
+18. Finally do exactly step 12 (denoise full-spectrum channel data using full-spectrum ICA results(
 19. If interested in lower-frequency channel data, do/redo step 13-14 using cleaned full-spectrum channel data (no need to redo for IC data)

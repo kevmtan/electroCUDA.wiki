@@ -1,3 +1,6 @@
+## Development environment
+electroCUDA was developed on Ubuntu 22.04, Matlab 2022b & CUDA 11.8. Hardware environment consisted of AMD Epyc Milan CPU, Nvidia RTX3060 12gb GPU & 256gb RAM. Adjust function settings accordingly.
+
 ## Dependencies
 
 ### Included dependencies

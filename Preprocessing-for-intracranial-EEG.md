@@ -32,7 +32,7 @@ Use ICA to isolate unique sources of neuronal activity & noise (e.g. EMG/EKG/bli
 8. Prepare data for ICA starting with all redeemable channels. If rank deficiency is detected, dimensionality reduction is required via channel exclusion or PCA. Heuristics identify biggest contributors of rank-deficiency via leave-one-out channel exclusion permutations. Required channel exclusions are determined by deficiency contribution, prioritizing worst-ranked bad channels. If too many exclusions are needed, all redeemable channels kept in & PCA performed instead. Prepped ICA data should have equal dimensionality and rank. Note: PCA can worsen ICA decomposition so channel exclusion is preferred if only 1-2 'not-so-good' chans are excluded. PCA preferred otherwise.
 9. Run ICA on the rank-sufficient data. Besides prior step, don't exclude 'bad' but redeemable channels as they improve noise decomposition. 
 10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. IC indices are ordered from highest-to-lowest variance. IC names indicate highest-correlated iEEG channel with no repetitions. You now have two datasets: channel data and IC data.
-11. Identify bad ICs with ImaGIN. This uses electroCUDA heuristics involving classifer results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation/covariance with known bad channels.
+11. Identify bad ICs with ImaGIN. This uses electroCUDA heuristics involving classifer results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation/covariance with known irredemable channels.
 12. Remove stationary noise from channel data by subtracting 'bad' ICs via backprojection. **SKIP THIS STEP if re-running ICA for HFB/gamma below** (high-frequency ICA). If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. 
 
 ## Time-frequency decomposition
@@ -47,7 +47,6 @@ Morse wavelets are used by default as they account for unequal variance-covarian
 ICA on full-spectrum recordings (step 9) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of neuronal field potentials, which reduces variance at higher frequencies. Thus, lower-frequency activity (mostly delta, theta & alpha) has greatest influence on ICA decomposition. Re-running ICA on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources (especially with L1-normed frequency transforms; default in electroCUDA)
 
 15. Rerun ICA using channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. make sure Step 12 was skipped). Full-spectrum ICA weights (from Step 9) are used as initial weights for high-freq ICA decomposition. This optimizes ICs for HFB/gamma dynamics by building off the full-spectrum decomposition.
-16. Using high-freq ICA, subtract 'bad' ICs from HFB/gamma channel data for stationary denoising (step 12 for HFB/gamma only)
-17. Identify remaining noisy timepoints per channel/IC for HFB/gamma (step 14 for HFB/gamma only)
-18. Finally do exactly step 12 (denoise full-spectrum channel data using full-spectrum ICA results(
-19. If interested in lower-frequency channel data, do/redo step 13-14 using cleaned full-spectrum channel data (no need to redo for IC data)
+16. Using high-freq ICA, identify 'bad' ICs & subtract from HFB/gamma channel data (step 11-12 for HFB/gamma only)
+17. Finally do exactly step 12 (denoise full-spectrum channel data using full-spectrum ICA results)
+18. If interested in lower-frequency channel data, do/redo step 13-14 using cleaned full-spectrum channel data (no need to redo for IC data)

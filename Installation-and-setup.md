@@ -48,6 +48,6 @@ Suffixes indicate data type (channels or independent components) & frequency ban
 - `g` – gamma band (30-60hz mean)
 - `h` – high-frequency broadband (60-180hz mean)
 
-For example, denoised channel timecourses of theta activity would be: `xct_s22_stroop.mat`. Spectral (multi-freq) IC timecourses for subject 22's stroop task would be: `xis_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
+For example, denoised channel timecourses of theta activity for subject 22's stroop task would be: `xct_s22_stroop.mat`. Spectral (multi-freq) IC timecourses: `xis_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
 
 Note: Anatomical data is kept in Freesurfer's directory structure

@@ -10,10 +10,10 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - NoiseTools - EEG preprocessing tools
 - Zapline Plus - adaptive powerline denoising for EEG
 - Artifact Subspace Reconstruction (ASR) - adaptive nonstationary denoising for EEG
-- ImaGIN - only includes modified bad channel classifier, don't remove. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 - iELVis - anatomical preprocessing for intracranial electrodes
 - NeuralAct - intracranial electrode activity interpolated onto Freesurfer cortical meshes
 - GRAMM - statistical data visualizer
+- ImaGIN - only includes modified bad channel classifier in electroCUDA, don't remove for prior install. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 
 ### Excluded dependencies
 - Matlab - required for everything (hope to implement in Julia for far future)

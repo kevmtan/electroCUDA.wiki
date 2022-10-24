@@ -5,7 +5,8 @@ electroCUDA was developed on Ubuntu 22.04, Matlab 2022b & CUDA 11.8. Hardware en
 
 ### Included dependencies
 You can remove packages that you already have from `~/electroCUDA/deps`
-- CUDAICA - CUDA implementation of Infomax ICA. You should recompile on your machine to optimize for GPU/CPU/etc
+- CUDAICA - CUDA implementation of Infomax ICA. Compiled binaries are included but you should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations, especially on Intel systems.
+- AMICA - Adaptive Mixture ICA, nonstationary ICA method.
 - NoiseTools - EEG preprocessing tools
 - iElvis - anatomical preprocessing for intracranial electrodes
 - ImaGIN - only includes bad channel classifier. Need to train on your computer using provided training data, see `~/electroCUDA/lib/imaGIN`

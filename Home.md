@@ -38,3 +38,14 @@ electroCUDA uses lots of code & algorithmic concepts from the following colleagu
 ### Funding
 I am grateful for public financial support from the United States. This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604
 
+## Legal
+
+electroCUDA is free and open-source under GNU GPLv3. Distribution and use of this software under GNU GPL is fully compliant with United States federal mandates and University of California intellectual property policy.
+
+Terms of use
+This code is intended for research purposes only and is not for clinical or medical use.
+
+Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to the content herein.
+
+The content of this repository is provided "as is" without any express or implied warranties. In no event shall the authors and contributors of content herein be liable for any direct, indirect, incidental, special, exemplary or consequential damages or adverse outcomes related in any way to the use of this content. Any use of the content herein implies acceptance of these terms.
+

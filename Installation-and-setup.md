@@ -9,8 +9,8 @@ You can remove packages that you already have from `~/electroCUDA/deps`
 - AMICA - Adaptive Mixture ICA, nonstationary ICA method.
 - NoiseTools - EEG preprocessing tools
 - iElvis - anatomical preprocessing for intracranial electrodes
-- ImaGIN - only includes bad channel classifier. Need to train on your computer using provided training data, see `~/electroCUDA/lib/imaGIN`
-- NeuralAct - projects intracranial electrode activity onto Freesurfer cortical meshes
+- ImaGIN - only includes bad channel classifier. Need to train using your machine on provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
+- NeuralAct - intracranial electrode activity interpolated onto Freesurfer cortical meshes
 - GRAMM - statistical data visualizer
 
 ### Excluded dependencies

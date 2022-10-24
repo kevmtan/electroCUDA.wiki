@@ -44,7 +44,7 @@ electroCUDA is free and open-source under GNU GPL 3.0
 
 This code is for research purposes only and is not intended for clinical or medical use.
 
-Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to this content.
+Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to repository content.
 
 USE AND DISTRIBUTION OF THIS SOFTWARE UNDER GNU GPL IS FULLY COMPLIANT WITH UNITED STATES MANDATES FOR FEDERALLY-FUNDED RESEARCH AND UNIVERSITY OF CALIFORNIA INTELLECTUAL PROPERTY POLICY.
 

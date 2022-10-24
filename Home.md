@@ -42,7 +42,7 @@ This work was supported by National Science Foundation Graduate Research Fellows
 
 electroCUDA is free and open-source under GNU GPL 3.0
 
-This code is intended for research purposes only and is not for clinical or medical use.
+This code is for research purposes only and is not intended for clinical or medical use.
 
 Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content in this repository. The author of this respository makes no guarantees related to the content herein.
 

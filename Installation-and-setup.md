@@ -16,6 +16,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - ImaGIN - only includes modified bad channel classifier for electroCUDA, don't remove even if prior install. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 
 ### Excluded dependencies
+These have to be installed yourself and are not included in repository
 - Matlab - required for everything (hope to implement in Julia for far future)
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox

@@ -33,5 +33,6 @@ electroCUDA borrows significant amounts of code from the following colleagues
 - **Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
     - Ying Yang, Kegan Landfair, Daniel Leeds
 
-
+### Funding
+I am grateful for public financial support from the United States. This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604
 

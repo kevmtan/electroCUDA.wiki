@@ -1,6 +1,8 @@
 ## Development environment
 Ubuntu 22.04, Matlab 2022b & CUDA 11.8 running on AMD Epyc Milan 24c/48t, Nvidia RTX3060 12gb & DDR4 ECC RAM 256gb. Default electroCUDA settings are optimized for the above environment, adjust accordingly.
 
+Linux kernel [6.0+](https://arstechnica.com/gadgets/2022/10/linux-6-0-arrives-with-support-for-newer-chips-core-fixes-and-oddities/) is highly recommended for newer AMD & Intel processors (linux users only).
+
 ## Dependencies
 
 ### Included dependencies

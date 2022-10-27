@@ -31,7 +31,7 @@ This pipeline centers around ASR-ICA, a complementary combination of non-station
 
 ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/ocular/powerline). ICA transforms multichannel data into independent components (ICs): constituent sources of the recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. In my experience (mixed ECoG/sEEG, n=40+), most neurogenic iEEG ICs are highly focal (1-2 electrodes) with occasional 'network-like' cross-regional ICs. Artifactual ICs tend to be localized to known bad channel(s) or specific electrode arrays (e.g. grid-specific noise). 
 
-8. Prepare data for ICA using all redeemable channels. If rank deficiency is detected, dimensionality reduction is performed using channel exclusion or PCA. Heuristics calculate rank-deficiency contribution via leave-one-channel-out permutations, determining required channel exclusions, prioritized by worst-ranked bad channels. If too many exclusions are needed, all redeemable channels are kept & PCA is performed instead. Note: PCA can worsen ICA decomposition so channel exclusion is preferred if only 1-2 'not-so-good' chans need excluding. Otherwise, PCA is preferred to maximize data.
+8. Prepare data for ICA using all redeemable channels. If rank deficiency is detected, dimensionality reduction is performed using channel exclusion or PCA. Heuristics calculate rank-deficiency contribution via leave-one-channel-out permutations, which determines required channel exclusions with priority for worst-ranked bad channels. If too many exclusions are needed, all redeemable channels are kept & PCA is performed instead. Note: PCA can worsen ICA decomposition so channel exclusion is preferred if only 1-2 'not-so-good' chans need excluding. Otherwise, PCA is preferred to maximize data.
 9. Run ICA on the rank-sufficient data (dimensionality can't exceed rank). Besides prior step, don't exclude 'bad' but redeemable channels as they improve noise decomposition. 
 10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. IC indices are ordered from highest-to-lowest variance. IC names indicate highest-correlated iEEG channel (entire montage with no repetitions). You now have two datasets: channel data and IC data.
 11. Identify bad ICs with ImaGIN. Modified heuristics use classifier results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation/covariance with known irredeemable channels.
@@ -40,12 +40,12 @@ ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/ocular/po
 ## Time-frequency decomposition
 - See main function: `~/electroCUDA/src/signal/ec_preprocTimeFreq.m`
 
-Continuous wavelet transforms with Morse wavelets are the default, as they account for unequal variance-covariance across frequencies & apply L1-norm to correct the 1/frequency decay of neuronal field potentials. Preformed within-run to avoid edge artifacts.
+Continuous wavelet transform with Morse wavelets are default, as they account for unequal variance-covariance across frequencies & apply L1-norm to correct the 1/frequency decay of neuronal field potentials. Preformed within-run to avoid edge artifacts.
 
 13. Load denoised dataset(s) & perform continuous wavelet transform for desired frequency range. This generates individual timecourses per frequency or mean timecourses within frequency band of interest (repeat for each desired band)
 14. Identify remaining noisy timepoints (spikes, pops, channel-specific artifacts, etc) within each band/frequency per channel/IC... Choose whether to keep, interpolate or remove these timepoints in later analyses.
 
-## Optional steps for gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6632564/) bands
+## Optional steps for gamma or [HFB](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6476542/) bands
 ICA on full-spectrum recordings (step 9) is [biased towards lower frequencies](https://sccn.ucsd.edu/mediawiki/images/0/09/IcaRejectionLabPresentation_updated.pdf) due to the 1/frequency decay of neuronal field potentials, which reduces variance at higher frequencies. Thus, lower-frequency activity (mostly delta, theta & alpha) has greatest influence on ICA decomposition. Re-running ICA on high-freq timecourses can result in better decomposition of high-frequency neural & noise sources
 
 15. Rerun ICA using channel timecourses of HFB or gamma activity. Ensure channel data have NOT undergone subtraction of 'bad' ICs to avoid rank deficiency (i.e. Step 12, non-subtracted data saved without suffix "c"). Full-spectrum ICA weights (from Step 9) are used as initial weights. This optimizes ICs for HFB/gamma dynamics without wasting the full-spectrum decomposition.

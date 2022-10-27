@@ -7,7 +7,7 @@ Hardware acceleration is implemented in this preference: 1) [CUDA compiler](http
 
 The highest-ranking feasible implementation is used for a given subroutine, resulting in multi-layer acceleration across a routine's function stack.
 
-GPU functionality can be disabled in most routines, as it requires an Nvidia CUDA GPU.
+GPU functionality can be disabled in most routines as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
 - [[Preprocessing for intracranial EEG]]

@@ -7,12 +7,12 @@ Linux kernel [6.0+](https://arstechnica.com/gadgets/2022/10/linux-6-0-arrives-wi
 
 ### Included dependencies
 Remove packages that you already have from [`~/electroCUDA/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs
-- CUDAICA - Infomax ICA implemented in CUDA. Precompiled binaries included but you should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations, especially on Intel systems.
-- AMICA - robust & quasi-nonstationary ICA using adaptive mixture models (CPU alternative to CUDAICA)
-- NoiseTools - EEG preprocessing tools
-- Zapline Plus - adaptive powerline denoising
-- Artifact Subspace Reconstruction (ASR) - adaptive nonstationary denoising of field potential recordings
-- iELVis - anatomical preprocessing for intracranial electrodes
+- [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA on GPUs. Precompiled binaries included but you should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations, especially on Intel systems (**requires Nvidia CUDA GPU**)
+- [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & quasi-nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
+- [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools
+- [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
+- [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
+- [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
 - NeuralAct - anatomically-constrained projection of intracranial electrode activity onto cortical surfaces
 - GRAMM - statistical data visualizer
 - ImaGIN - modified bad channel classifier, **do not remove** - independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)

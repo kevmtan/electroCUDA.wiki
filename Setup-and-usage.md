@@ -13,7 +13,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - iELVis - anatomical preprocessing for intracranial electrodes
 - NeuralAct - intracranial electrode activity interpolated onto Freesurfer cortical meshes
 - GRAMM - statistical data visualizer
-- ImaGIN - only includes modified bad channel classifier for electroCUDA, don't remove even if prior install. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
+- ImaGIN - modified bad channel classifier, **do not remove** - independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 
 ### Excluded dependencies
 These have to be installed yourself and are not included in repository

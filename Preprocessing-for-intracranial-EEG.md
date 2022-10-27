@@ -12,15 +12,15 @@ Anatomical preprocessing follows the [Freesurfer](https://surfer.nmr.mgh.harvard
 3. Calculate electrode anatomical attributes (e.g. proximal tissue density) & parcellate into standard brain atlases (Desikan-Killiany, HCP-Glasser, Yeo networks, etc) [electroCUDA code based on iElvis]
 
 # iEEG preprocessing
-Unlike most EEG/iEEG toolboxes, all preprocessing is performed on continuous timecourses, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
+All preprocessing is performed on continuous timecourses, with many routines performed *within-run* to avoid edge artifacts (critical for filtering & time-frequency decomposition).
 
-This pipeline uses ASR-ICA, a complementary combination of non-stationary & stationary decomposition that [dramatically increases SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & enhances source separation. This can noticeably improve subsequent statistical, machine learning & connectivity analyses.
+This pipeline centers around ASR-ICA, a complementary combination of non-stationary & stationary decomposition that [dramatically increases SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & enhances source separation. This is compute-intensive but can noticeably improve subsequent statistical, machine learning & connectivity analyses.
 
 ## Denoising
 - See main function: `~/electroCUDA/src/signal/ec_preproc.m`
 1. Load raw iEEG data & align psychophysics data (task/behavioral events); multiple runs/blocks are concatenated but no epoching.
-2. Identify irredeemably bad channels (empty, loose contact, etc) - check physician/experimenter notes & enter known irredeemable chans to guide heuristics
-3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified with feature extraction enhancements).
+2. Identify irredeemably bad channels (empty, loose contact, etc) - check clinician/experimenter notes & enter known irredeemable chans to guide heuristics
+3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) (modified classifier).
 4. [Robust detrend](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5915520) within-run to remove slow drifts (DC/impedance/etc). This fits a low-order polynomial on time windows (larger windows per iteration), then fits a high-order polynomial to entire run. Noisy timepoints are updated per iteration & excluded from model fitting. Above-threshold noise is interpolated using robust fitted model.
 5. Robust reference all channels to mean of remaining 'good' channels. This applies [rank correction](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline#Why_should_we_add_zero-filled_channel_before_average_referencing.3F_.2808.2F09.2F2020_Updated.3B_prayer_for_Nagasaki.29) if previous referencing is detected (most amplifiers reference during recording) at first iteration & any further iterations with new 'bad' channels excluded from reference calculation.
 6. Remove powerline noise with [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015). This uses adaptive heuristics to subtract PCA components with high powerline noise (50hz or 60hz depending on recording location) across time windows. In my experience this works best after detrending & referencing but before ASR.

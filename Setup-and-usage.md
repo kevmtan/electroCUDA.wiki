@@ -13,7 +13,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - Zapline Plus - adaptive powerline denoising
 - Artifact Subspace Reconstruction (ASR) - adaptive nonstationary denoising of field potential recordings
 - iELVis - anatomical preprocessing for intracranial electrodes
-- NeuralAct - projects intracranial electrode activity onto cortical surface meshes
+- NeuralAct - anatomically-constrained projection of intracranial electrode activity onto cortical surface meshes
 - GRAMM - statistical data visualizer
 - ImaGIN - modified bad channel classifier, **do not remove** - independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 

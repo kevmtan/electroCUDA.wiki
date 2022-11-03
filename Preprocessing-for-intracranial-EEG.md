@@ -17,7 +17,7 @@ All preprocessing is performed on continuous timecourses, with many routines per
 This pipeline centers around ASR-ICA, a complementary combination of non-stationary & stationary decomposition that [dramatically increases SNR (7-13db)](https://doi.org/10.1093/texcom/tgaa046) & enhances source separation. This is compute-intensive but can noticeably improve subsequent statistical, machine learning & connectivity analyses.
 
 ## Denoising
-- See main function: `~/electroCUDA/src/signal/ec_preproc.m`
+- See main function: [`~/electroCUDA/src/signal/ec_preproc.m`](https://github.com/kevmtan/electroCUDA/blob/master/src/signal/ec_preproc.m)
 1. Load raw iEEG data & align psychophysics data (task/behavioral events); multiple runs/blocks are concatenated but no epoching.
 2. Identify irredeemably bad channels (empty, loose contact, etc) - check clinician/experimenter notes & enter known irredeemable chans to guide heuristics
 3. Identify remaining 'bad' channels with the [ImaGIN classifier](https://www.sciencedirect.com/science/article/pii/S1388245717312002) & other heuristics
@@ -27,7 +27,7 @@ This pipeline centers around ASR-ICA, a complementary combination of non-station
 7. Remove non-stationary noise with [artifact subspace reconstruction (ASR)](https://pubmed.ncbi.nlm.nih.gov/30440615/). This uses adaptive heuristics to subtract 'noisy' PCA components across overlapping sliding windows. Heuristics find the 'cleanest' section of the recording, which is used to classify 'noisy' PCA components across sliding windows, updated per iteration. In my experience, ASR works best after detrend, referencing & line noise removal. However, some use it as the first preprocessing step.
 
 ## Source decomposition
-- See main function: `~/electroCUDA/src/signal/ec_preprocICA.m`
+- See main function: [`~/electroCUDA/src/signal/ec_preprocICA.m`](https://github.com/kevmtan/electroCUDA/blob/master/src/signal/ec_preprocICA.m)
 
 ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/ocular/powerline). ICA transforms multichannel data into independent components (ICs): constituent sources of the recorded signal. Neurogenic ICs should be maximally independent of each other & any noise sources. In my experience (mixed ECoG/sEEG, n=40+), most neurogenic iEEG ICs are highly focal (1-2 electrodes) with occasional 'network-like' cross-regional ICs. Artifactual ICs tend to be localized to known bad channel(s) or specific electrode arrays (e.g. grid-specific noise). 
 
@@ -38,7 +38,7 @@ ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/ocular/po
 12. Denoise channel data by subtracting 'bad' ICs via backprojection. If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. The suffix "s" is appended in filenames after subtraction (see [[installation & setup]]), non-subtracted data are saved without suffix.
 
 ## Time-frequency decomposition
-- See main function: `~/electroCUDA/src/signal/ec_preprocTimeFreq.m`
+- See main function: [`~/electroCUDA/src/signal/ec_preprocTimeFreq.m`](https://github.com/kevmtan/electroCUDA/blob/master/src/signal/ec_preprocTimeFreq.m)
 
 Continuous wavelet transform with Morse wavelets are default, as they account for unequal variance-covariance across frequencies & apply L1-norm to correct the 1/frequency decay of neuronal field potentials. Preformed within-run to avoid edge artifacts.
 

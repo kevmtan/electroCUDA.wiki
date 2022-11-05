@@ -5,9 +5,7 @@
 
 For better performance, run Matlab without the IDE `matlab -nodisplay`, or better yet, use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
 
-Hardware acceleration is implemented in this preference: 1) [CUDA compiler](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html), and 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
-
-The highest-ranking feasible implementation is used for a given subroutine, resulting in multi-layer acceleration across a routine's call stack.
+All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compare to Matlab or Julia for matrix [FLOPS](https://en.wikipedia.org/wiki/FLOPS).
 
 GPU functionality can be disabled in most routines as it requires an Nvidia CUDA GPU.
 

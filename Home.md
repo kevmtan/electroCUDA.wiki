@@ -1,8 +1,8 @@
 !!! -- Wiki is under construction --- !!!
 
-## Design characteristics
+## Design principles
 
-Code is designed to leverage the compute resources of a typical workstation or HPC node. Code & data structures have modular design to improve performace & ease interoperability with other software packages.
+Code is designed to leverage the compute resources of a typical workstation or HPC node. Modular design principles are used for code & data structures to improve performance & ease interoperability with other software packages.
 
 Hardware acceleration is implemented in this preference: 1) [CUDA compiler](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html), and 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
 

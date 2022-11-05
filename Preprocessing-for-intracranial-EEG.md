@@ -35,7 +35,7 @@ ICA isolates unique sources of neuronal activity & noise (e.g. EMG/EKG/ocular/po
 9. Run ICA on the rank-sufficient data (dimensionality can't exceed rank). Besides prior step, don't exclude 'bad' but redeemable channels as they improve noise decomposition. 
 10. Reconstruct IC timecourses by applying ICA transformation matrices to channel data. IC indices are ordered from highest-to-lowest variance. IC names indicate highest-correlated iEEG channel (entire montage with no repetitions). You now have two datasets: channel data and IC data.
 11. Identify bad ICs with ImaGIN. Modified heuristics use classifier results, bad signal metrics (hurst exponent/kurtosis/variance-covariance) & correlation/covariance with known irredeemable channels.
-12. Denoise channel data by subtracting 'bad' ICs via backprojection. If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. The suffix "s" is appended in filenames after subtraction (see [[installation & setup]]), non-subtracted data are saved without suffix.
+12. Denoise channel data by subtracting 'bad' ICs via backprojection. If only performing channel-space analyses, IC data can be deleted upon completion. If only performing IC-space analyses, this step can be skipped since neurogenic ICs are already isolated from 'bad' ICs. The suffix "s" is appended in filenames after subtraction (see [[setup and usage]]), non-subtracted data are saved without suffix.
 
 ## Time-frequency decomposition
 - See main function: [`~/electroCUDA/src/signal/ec_preprocTimeFreq.m`](https://github.com/kevmtan/electroCUDA/blob/master/src/signal/ec_preprocTimeFreq.m)

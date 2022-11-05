@@ -1,3 +1,5 @@
+For better performance, run Matlab without the IDE `matlab -nodisplay`, or better yet, use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
+
 ## Development environment
 
 Default electroCUDA settings are optimized for the below environment, adjust accordingly.

@@ -22,7 +22,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 ### Excluded dependencies
 These have to be installed yourself and are not included in repository. 
 
-- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything (sorry!)
+- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything, sorry! Ideally use Matlab 2022b+, but 2020a+ is required due to threaded parallelization & table functionality. 
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox

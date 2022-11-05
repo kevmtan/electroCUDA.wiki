@@ -13,20 +13,23 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
 - [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
 - [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
-- NeuralAct - anatomically-constrained projection of intracranial electrode activity onto cortical surfaces
-- GRAMM - statistical data visualizer
-- ImaGIN - modified bad channel classifier, **do not remove** - independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
+- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - only includes modified bad channel classifier, **do not remove**. This is independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 
 ### Excluded dependencies
-These have to be installed yourself and are not included in repository
-- Matlab - required for everything (sorry)
+These have to be installed yourself and are not included in repository. 
+
+All dependencies are free & open-source except MATLAB and CUDA. MATLAB is paid software (free for most higher-ed institutions & easily found on bittorrent), while CUDA is exclusive to Nvidia CUDA GPUs. I hope to go all-open source in the future by switching to [Julia](https://julialang.org/), but it currently doesn't have Matlab's extensive libraries. Python & R are currently out of the question since their vector/matrix operations are too slow... Matlab & Julia are top dogs in terms of vector/matrix FLOPS in my experience.
+
+- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything (sorry!)
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox
     - Parallel Computing Toolbox
-- CUDA - required for GPU acceleration
-- Freesurfer - required for anatomical preprocessing
-- EEGLAB - required for ASR
+- [CUDA](https://developer.nvidia.com/about-cuda) - required for GPU acceleration (you need a Nvidia CUDA GPU!)
+- [Freesurfer](https://surfer.nmr.mgh.harvard.edu/fswiki) - required for anatomical preprocessing
+- [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) - required for ASR & import/export between electroCUDA & EEGLAB formats
+- [NeuralAct](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5580037/) - required for projecting intracranial activity directly onto cortical surfaces (e.g. forward model for intracranial electrodes)
+- [GRAMM](https://doi.org/10.21105/joss.00568) - statistical data visualizer, not yet required but will be soon
 
 
 ## Filestructure 

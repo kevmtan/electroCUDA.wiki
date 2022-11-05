@@ -9,7 +9,7 @@ Default electroCUDA settings are optimized for the below environment, adjust acc
 Linux users: I highly recommend [kernel 6.0](https://arstechnica.com/gadgets/2022/10/linux-6-0-arrives-with-support-for-newer-chips-core-fixes-and-oddities/) or higher, which contains numerous multi-core optimizations that dramatically improve electroCUDA runtime (validated for AMD Ryzen/Epyc, likely true for Intel 12th gen+ CPUs)
 
 ## Dependencies
-All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compare to Matlab or Julia for matrix [FLOPS](https://en.wikipedia.org/wiki/FLOPS).
+All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compete with the [FLOPS](https://en.wikipedia.org/wiki/FLOPS) of Matlab or Julia.
 
 ### Included dependencies
 Remove packages that you already have from [`~/electroCUDA/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs

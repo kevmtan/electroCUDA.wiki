@@ -43,7 +43,7 @@ These have to be installed yourself & are not included in this repository.
 - /deps - included dependencies
 - /lib - included libraries
 - /src - main source code 
-- /user - options & specifications per project (each user must edit)
+- /user - options & specifications per project (each user must edit, move away from Git folder to avoid overwriting during updates)
 
 ### Subject data
 

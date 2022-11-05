@@ -31,7 +31,7 @@ The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob
 ## Acknowledgements
 
 ### Code contributors
-electroCUDA uses lots of code & algorithmic concepts from the following colleagues:
+electroCUDA uses lots of code or algorithmic concepts from the following colleagues, to whom I owe many many thanks. 
 
 - **Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
     - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ), Clara Sava-Segal, Serdar Akkol

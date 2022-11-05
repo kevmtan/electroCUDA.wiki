@@ -18,7 +18,7 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 ### Excluded dependencies
 These have to be installed yourself and are not included in repository. 
 
-All dependencies are free & open-source except MATLAB and CUDA. MATLAB is paid software (free for most higher-ed institutions & easily found on bittorrent), while CUDA is exclusive to Nvidia CUDA GPUs. I hope to go all-open source in the future by switching to [Julia](https://julialang.org/), but it currently doesn't have Matlab's extensive libraries. Python & R are currently out of the question since their vector/matrix operations are too slow... Matlab & Julia are top dogs in terms of vector/matrix FLOPS in my experience.
+All dependencies are free & open-source except MATLAB and CUDA. I hope to go all-open source in the future by switching to [Julia](https://julialang.org/). Python/R are currently out of the question: can't compare to MATLAB/Julia for matrix FLOPS.
 
 - [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything (sorry!)
     - Statistics & Machine Learning Toolbox

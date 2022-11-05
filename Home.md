@@ -4,7 +4,7 @@
 
 Robust statistical & signal processing principles are used by all electroCUDA routines, which mitigates noise & outliers while improving signal-to-noise, feature extraction & hypothesis testing.
 
-Code is designed to leverage the compute resources of a typical workstation or HPC node. Modular design principles are used to improve performance & ease interoperability with other software packages.
+Modular programming principles are used to improve performance & ease interoperability with other software packages.
 
 All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compare to Matlab or Julia for matrix [FLOPS](https://en.wikipedia.org/wiki/FLOPS).
 
@@ -13,7 +13,7 @@ Hardware acceleration is implemented in this preference: 1) [CUDA compiler](http
 ## Setup and usage
 - See main page: *[[Setup and usage]]*
 
-For better performance, run Matlab without the IDE `matlab -nodisplay`, or better yet, use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
+electroCUDA is intended for workstations or HPC nodes. For better performance, run Matlab without the IDE `matlab -nodisplay`, or better yet, use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
 
 GPU functionality can be disabled in most routines as it requires an Nvidia CUDA GPU.
 

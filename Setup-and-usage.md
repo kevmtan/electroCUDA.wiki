@@ -13,8 +13,8 @@ All dependencies are free & open-source except for Matlab & CUDA. I hope to go f
 
 ### Included dependencies
 Remove packages that you already have from [`~/electroCUDA/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs
-- [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations, as the included precompiled binaries are optimized for AMD Zen 3-based CPUs (**requires Nvidia CUDA GPU**)
-- [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & quasi-nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
+- [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations. Precompiled binaries are included as a last resort
+- [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
 - [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools
 - [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
 - [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
@@ -22,9 +22,9 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 - [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - only includes modified bad channel classifier, **do not remove**. This is independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
 
 ### Excluded dependencies
-These have to be installed yourself and are not included in repository. 
+These have to be installed yourself & are not included in this repository. 
 
-- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything, sorry! Ideally use Matlab 2022b+, but 2020a+ is required due to threaded parallelization & table functionality. 
+- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything, sorry! Ideally use Matlab 2022b+, must use 2020a+ due to threaded parallelization & table functionality. 
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox

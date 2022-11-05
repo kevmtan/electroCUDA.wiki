@@ -30,7 +30,7 @@ These have to be installed yourself and are not included in repository.
 - [CUDA](https://developer.nvidia.com/about-cuda) - required for GPU acceleration (you need a Nvidia CUDA GPU!)
 - [Freesurfer](https://surfer.nmr.mgh.harvard.edu/fswiki) - required for anatomical preprocessing
 - [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) - required for ASR & import/export between electroCUDA & EEGLAB formats
-- [NeuralAct](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5580037/) - required for projecting intracranial activity directly onto cortical surfaces (e.g. forward model for intracranial electrodes)
+- [NeuralAct](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5580037/) - required for projecting intracranial activity directly onto cortical surfaces
 - [GRAMM](https://doi.org/10.21105/joss.00568) - statistical data visualizer, not yet required but will be soon
 
 

@@ -14,9 +14,19 @@ GPU functionality can be disabled in most routines as it requires an Nvidia CUDA
 
 ## Single-subject analyses
 
+### Summary statistics
+The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob/master/src/stats/ec_summaryStats_sbjCh.m) calculates summary statistics and single-trial timecourses across individual channels or ICs. This can be done for field potentials, continuous spectra, discrete spectral bands, or any combination thereof.
+
 ## Group analyses
 
 ## Visualization 
+
+### Cortical meshes and electrodes
+The function [ec_plotCortex](https://github.com/kevmtan/electroCUDA/blob/master/src/plot/ec_plotCortex.m) plots native or template cortical reconstructions from any hemisphere and angle. Electrodes and ICs can be overlaid with the `d` input: a table containing coordinates/vertices and other data for each electrode. Missing fields in `d` are filled with default values. The size, color & border of each electrode can be modified in `d`. For example, you can plot activations or IC weights across an electrode montage. 
+
+### Summary statistics
+The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob/master/src/stats/ec_summaryStats_sbjCh.m) plots summary statistics and single-trial timecourses across individual channels or ICs. The location of each electrode is displayed on each subject's native cortex. For ICs, the entire electrode montage is plotted on each subject's native cortical surface, colored by z-scored IC weights. The electrode with highest covariance for a given IC is highlighted with a green border. 
+
 
 ## Acknowledgements
 
@@ -46,6 +56,6 @@ This code is for research purposes only and is not intended for clinical or medi
 
 Use this code at your own risk. Users assume full responsibility for any eventuality related to the use of content herein. The author of this repository makes no guarantees related to content herein.
 
-USE AND DISTRIBUTION OF THIS SOFTWARE IS PROTECTED BY GENERAL PUBLIC LICENSE (GNU GPLv3). THIS SOFTWARE IS SUBJECT TO UNITED STATES MANDATES FOR FEDERALLY-FUNDED RESEARCH AND UNIVERSITY OF CALIFORNIA INTELLECTUAL PROPERTY POLICY. 
+USE AND DISTRIBUTION OF THIS SOFTWARE UNDER GENERAL PUBLIC LICENSE (GNU GPLv3) IS FULLY COMPLIANT WITH UNITED STATES MANDATES FOR FEDERALLY-FUNDED RESEARCH AND UNIVERSITY OF CALIFORNIA INTELLECTUAL PROPERTY POLICY.
 
 THE CONTENT OF THIS REPOSITORY IS PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES. IN NO EVENT SHALL THE AUTHORS AND CONTRIBUTORS OF CONTENT HEREIN BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES OR ADVERSE OUTCOMES RELATED IN ANY WAY TO THE USE OF THIS CONTENT. ANY USE OF THE CONTENT HEREIN IMPLIES ACCEPTANCE OF THESE TERMS.

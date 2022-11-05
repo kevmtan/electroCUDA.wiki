@@ -2,6 +2,8 @@
 
 ## Design principles
 
+Robust statistical & signal processing principles are used by all electroCUDA routines, which mitigates noise & outliers while improving signal-to-noise, feature extraction & hypothesis testing.
+
 Code is designed to leverage the compute resources of a typical workstation or HPC node. Modular design principles are used to improve performance & ease interoperability with other software packages.
 
 All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compare to Matlab or Julia for matrix [FLOPS](https://en.wikipedia.org/wiki/FLOPS).

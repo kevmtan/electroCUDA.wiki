@@ -2,7 +2,7 @@
 
 ## Design principles
 
-Robust statistical & signal processing principles are used by all electroCUDA routines, which mitigates noise & outliers while improving signal-to-noise, feature extraction & hypothesis testing.
+Robust statistical & signal processing principles are used by all electroCUDA routines. This mitigates noise & outliers while improving signal-to-noise, feature extraction, model fitting & hypothesis testing (and the validity thereof).
 
 Modular programming principles are used to improve performance & ease interoperability with other software packages.
 

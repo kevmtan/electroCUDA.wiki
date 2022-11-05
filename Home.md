@@ -11,7 +11,7 @@
 ## Setup and usage
 - See main page: *[[Setup and usage]]*
 
-electroCUDA is intended for workstations or HPC nodes. For better performance, run Matlab without the IDE `matlab -nodisplay`, or better yet, use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
+electroCUDA is intended for workstations or HPC nodes. For better performance, run Matlab without IDE `matlab -nodisplay` or use the [Matlab compiler](https://www.mathworks.com/products/compiler.html). Matlab IDE is the best & worst feature of Matlab: amazing for visualization, editing & debugging but can be a huge performance bottleneck.
 
 GPU functionality can be disabled in most routines as it requires an Nvidia CUDA GPU.
 

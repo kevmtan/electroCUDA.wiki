@@ -11,4 +11,4 @@ The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob
 ## Low-level functions
 
 ### Get colormap from numeric values
-See [ec_colorbarFromValues](https://github.com/kevmtan/electroCUDA/blob/master/src/plot/ec_colorbarFromValues.m)
+See the function [ec_colorbarFromValues](https://github.com/kevmtan/electroCUDA/blob/master/src/plot/ec_colorbarFromValues.m)

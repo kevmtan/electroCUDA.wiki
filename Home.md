@@ -2,13 +2,11 @@
 
 ## Design principles
 
-Robust statistical & signal processing principles are used by all electroCUDA routines. This mitigates noise & outliers while improving signal-to-noise, feature extraction, model fitting & hypothesis testing (and the validity thereof).
+[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles are central to electroCUDA. This mitigates outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
 
-Modular programming principles are used to improve performance & ease interoperability with other software packages.
+[Open science](https://science.nasa.gov/open-science-overview) principles are used by electroCUDA and its dependencies, with the exception of Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question – can't compete with the [FLOPS](https://en.wikipedia.org/wiki/FLOPS) of Matlab or Julia (sounds sacrilegious [but it's true](https://tobydriscoll.net/blog/matlab-vs.-julia-vs.-python/)).
 
-electroCUDA and its dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) when it matures. Python & R are currently out of the question: can't compare to Matlab or Julia for matrix [FLOPS](https://en.wikipedia.org/wiki/FLOPS).
-
-Hardware acceleration is implemented in this preference: 1) [CUDA compiler](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html), and 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html). Implementation is modular, resulting in multi-layer acceleration across a routine's call stack.
+[Modular programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & interoperability with other electrophysiology packages. Routines use modular call stacks with layered hardware acceleration, implemented in this preference: 1) [CUDA compiler](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html), and 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html). Many electroCUDA functions can be mix-and-matched with other ephysio packages with minimal editing, though this can reduce performance.
 
 ## Setup and usage
 - See main page: *[[Setup and usage]]*

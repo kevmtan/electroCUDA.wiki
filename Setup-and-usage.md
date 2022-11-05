@@ -4,6 +4,7 @@ Ubuntu 22.04, Matlab 2022b & CUDA 11.8 running on AMD Epyc Milan 24c/48t, Nvidia
 Linux kernel [6.0+](https://arstechnica.com/gadgets/2022/10/linux-6-0-arrives-with-support-for-newer-chips-core-fixes-and-oddities/) is highly recommended for newer AMD & Intel processors (linux users only).
 
 ## Dependencies
+All dependencies are free & open-source except MATLAB & CUDA. I hope to go all-open source in the future by switching to [Julia](https://julialang.org/). Python & R are currently out of the question: too slow compared to MATLAB/Julia for matrix FLOPS.
 
 ### Included dependencies
 Remove packages that you already have from [`~/electroCUDA/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs
@@ -17,8 +18,6 @@ Remove packages that you already have from [`~/electroCUDA/deps`](https://github
 
 ### Excluded dependencies
 These have to be installed yourself and are not included in repository. 
-
-All dependencies are free & open-source except MATLAB and CUDA. I hope to go all-open source in the future by switching to [Julia](https://julialang.org/). Python & R are currently out of the question: too slow compared to MATLAB/Julia for matrix FLOPS.
 
 - [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything (sorry!)
     - Statistics & Machine Learning Toolbox

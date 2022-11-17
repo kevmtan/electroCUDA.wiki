@@ -13,7 +13,7 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 ## Setup and usage
 - See main page: *[[Setup and usage]]*
 
-electroCUDA is designed for workstations & HPC nodes (higher-end gaming PCs could work in a pinch). GPU functionality can be disabled in most functions as it requires an Nvidia CUDA GPU.
+ElectroCUDA is designed for workstations & HPC nodes (higher-end gaming PCs might suffice). GPU functionality can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
 - [[Preprocessing for intracranial EEG]]

@@ -18,6 +18,8 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 
 ElectroCUDA is designed for workstations & HPC nodes (higher-end gaming PCs might suffice). GPU functionality can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
+Routines are intended for any multichannel field potential recordings (LFP/EEG/MEG), but are currently tailored for intracranial EEG (ECoG/sEEG).
+
 ## Preprocessing pipelines
 - [*Preprocessing for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/2.1-Preprocessing-for-intracranial-EEG)
 

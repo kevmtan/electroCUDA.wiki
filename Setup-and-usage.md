@@ -51,7 +51,7 @@ These have to be installed yourself & are not included in this repository.
 
 ## Filestructure
 
-### Setup directories
+### Set directories
 Set directories in [`~/user/AddPaths.m`](https://github.com/kevmtan/electroCUDA/blob/master/user/AddPaths.m)
 - dirCode – base directory where you placed electroCUDA code (e.g. ~/electroCUDA)
 - dirMain – base directory for subject data

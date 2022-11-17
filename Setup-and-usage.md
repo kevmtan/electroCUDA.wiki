@@ -11,43 +11,59 @@ Linux users: I highly recommend [kernel 6.0](https://arstechnica.com/gadgets/202
 ## Dependencies
 All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compete with the [FLOPS](https://en.wikipedia.org/wiki/FLOPS) of Matlab or Julia.
 
-### Included dependencies
-Remove packages that you already have from [`~/electroCUDA/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs
+### Integrated dependencies
+These dependencies have been modified & integrated into the main source code ['~/src'](https://github.com/kevmtan/electroCUDA/tree/master/src) or pre-compilation source code ['~/bin/private'](https://github.com/kevmtan/electroCUDA/tree/master/bin/private)
 - [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations. Precompiled binaries are included as a last resort
 - [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
 - [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools
 - [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
 - [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
 - [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
-- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - only includes modified bad channel classifier, **do not remove**. This is independent of prior ImaGIN installs. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/imaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ImaGIN_KT/ec_setup_ImaGIN.m)
+- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - modified bad channel classifier. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/ec_ImaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ec_ImaGIN/ec_setup_ImaGIN.m)
+
+### Included dependencies
+Remove packages that you already have from [`~/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs
+- [Manopt](https://www.manopt.org) – Optimization toolbox for matrices & manifolds
+- [VLFeat](https://www.vlfeat.org) – Computer vision algorithms (CUDA & CPU)
+- [MatConvNet](https://www.vlfeat.org/matconvnet) – Deep convolutional neural networks (CUDA & CPU)
+- [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools
+- [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
+- [cbrewer2](https://github.com/scottclowe/cbrewer2) - Colorbrewer 2: color palates optimized for scientific visualization (colorblind-friendly)
 
 ### Excluded dependencies
 These have to be installed yourself & are not included in this repository. 
 
-- [MATLAB](https://www.mathworks.com/products/matlab.html) - required for everything, sorry! Ideally use Matlab 2022b+, must use 2020a+ due to threaded parallelization & table functionality. 
+- [MATLAB](https://www.mathworks.com/products/matlab.html) – required for everything, sorry! Ideally use Matlab 2022b+, must use 2020a+ due to threaded parallelization & table functionality. 
     - Statistics & Machine Learning Toolbox
     - Signal Processing Toolbox
     - Wavelet Toolbox
     - Parallel Computing Toolbox
-- [CUDA](https://developer.nvidia.com/about-cuda) - required for GPU acceleration (you need a Nvidia CUDA GPU!)
-- [Freesurfer](https://surfer.nmr.mgh.harvard.edu/fswiki) - required for anatomical preprocessing
-- [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) - required for ASR & import/export between electroCUDA & EEGLAB formats
-- [NeuralAct](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5580037/) - required for projecting intracranial activity directly onto cortical surfaces
-- [GRAMM](https://doi.org/10.21105/joss.00568) - statistical data visualizer, not yet required but will be soon
+- [CUDA](https://developer.nvidia.com/about-cuda) – required for GPU acceleration (you need a Nvidia CUDA GPU!)
+- [Freesurfer](https://surfer.nmr.mgh.harvard.edu/fswiki) – required for anatomical preprocessing
+- [EEGLAB](https://sccn.ucsd.edu/eeglab/index.php) – required for ASR & import/export between electroCUDA & EEGLAB formats
+- [NeuralAct](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5580037/) – required for projecting intracranial activity directly onto cortical surfaces
+- [GRAMM](https://doi.org/10.21105/joss.00568) – required for some statistical data visualization
 
 
-## Filestructure 
+## Filestructure
 
-### Git repository
-- /bin - compiled binaries
-- /deps - included dependencies
-- /lib - included libraries
-- /src - main source code 
-- /user - options & specifications per project (each user must edit, move away from Git folder to avoid overwriting during updates)
+### Setup directories
+Set directories in ['~/user/AddPaths.m'](https://github.com/kevmtan/electroCUDA/blob/master/user/AddPaths.m)
+- dirCode – base directory where you placed electroCUDA code (e.g. ~/electroCUDA)
+- dirMain – base directory for subject data
+- dirFreesurfer – Freesurfer subject directory
+- path_cudaica – full path to CUDAICA executable binary (compiled)
+
+### Code
+- /bin – compiled binaries
+- /deps – included dependencies
+- /lib – included libraries
+- /src – main source code 
+- /user – options & specifications per project (each user must edit, move away from Git folder to avoid overwriting during updates)
 
 ### Subject data
 
-Files within `~/subjectID/task`:
+Files within `~/dirMain/subjectID/task`:
 - `x[suffix]_s[ID]_[task].mat` – "x" matrices contain continuous timecourses for each channel or independent component. Field potential & single-band data is 2D while spectral (multi-freq) data is 3D:
     - Indexing: `x(frame,channel)` `x(frame,component)` `x(frame,channel,frequency)` `x(frame,component,frequency)`
 - `n[suffix]_s[ID]_[task].mat` – "n" structs contain metadata for corresponding "x" matrices

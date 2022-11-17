@@ -9,7 +9,7 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 
 ## Design principles
 
-[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles are central to electroCUDA. This mitigates outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
+[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles are central to electroCUDA. This mitigates noise, outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
 
 [Open science](https://science.nasa.gov/open-science-overview) principles are followed by electroCUDA and its dependencies, with the exception of Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures.
 

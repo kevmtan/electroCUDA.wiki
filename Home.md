@@ -52,7 +52,7 @@ electroCUDA uses lots of code, algorithmic concepts, or data from the following 
     - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
 
 ### Funding
-This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604 & Department of Defense Grant 13RSA281.
+This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604 and Department of Defense Grant 13RSA281.
 
 ## Legal
 

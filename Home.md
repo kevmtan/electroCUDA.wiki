@@ -1,7 +1,7 @@
 **⚠️ &nbsp; Code is not yet validated for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA has been developed using human electrophysiological data from Stanford Medical Center, Beijing Tian Tan Hospital & Carnegie Mellon University (50+ intracranial EEG subjects, 20+ scalp EEG subjects; 128-256 electrodes/subject).
+ElectroCUDA development has used human electrophysiological data from Stanford Medical Center, Beijing Tian Tan Hospital & Carnegie Mellon University (50+ intracranial EEG subjects, 20+ scalp EEG subjects; 128-256 electrodes/subject).
 
 See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet a very early version).
 

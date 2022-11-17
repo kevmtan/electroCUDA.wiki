@@ -1,6 +1,4 @@
-ElectroCUDA is intended for workstations & HPC nodes (higher-end gaming PCs might suffice). 
-
-For better performance, run Matlab without IDE `matlab -nodisplay` or use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
+ElectroCUDA is intended for workstations & HPC nodes (higher-end gaming PCs might suffice). For better performance, run Matlab without IDE `matlab -nodisplay` or use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
 
 ## Development environment
 

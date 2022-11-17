@@ -59,7 +59,7 @@ Set directories in [`~/user/AddPaths.m`](https://github.com/kevmtan/electroCUDA/
 - path_cudaica – full path to CUDAICA executable binary (compiled)
 
 ### Code
-Directories within [`~/dirCode`](https://github.com/kevmtan/electroCUDA/tree/master/):
+Contents of [`~/dirCode`](https://github.com/kevmtan/electroCUDA/tree/master/):
 - /bin – compiled binaries
 - /deps – included dependencies
 - /lib – included libraries
@@ -76,7 +76,9 @@ Files within `~/dirMain/subjectID/task`:
 - `psy_s[ID]_[task].mat` - "psy" tables contain psychophysics data (trial type, stimuli, RT, etc) aligned to each frame of "x". Note: resampling from original sampling rate also resamples "psy", saved separately with sampling rate appended to filename e.g. `psy100_s22_stroop.mat`
 - `taskNfo_s[ID]_[task].mat` – "taskNfo" tables contain metadata per trial
 
+Note: Anatomical data is kept in Freesurfer's directory structure
 
+#### Suffixes
 Suffixes indicate data type (channels or independent components) & frequency band. Multiple suffixes kept in order of processing steps. Suffixes and frequencies are user-editable.
 - `no suffix` – channel timecourses without ICA denoising or time-frequency decomposition (full-spectrum field potentials)
 - `c` – channel timecourses denoised by ICA (channel data subtracted by 'noisy' ICs)
@@ -90,5 +92,3 @@ Suffixes indicate data type (channels or independent components) & frequency ban
 - `h` – high-frequency broadband (60-180hz mean)
 
 For example, denoised channel-space theta activity for subject 22's stroop task would be: `xct_s22_stroop.mat`. Spectral multi-frequency IC activity would be: `xis_s22_stroop.mat`. Corresponding metadata files start with "n" in place of "x" with otherwise the same filename.
-
-Note: Anatomical data is kept in Freesurfer's directory structure

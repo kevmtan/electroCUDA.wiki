@@ -22,6 +22,7 @@ Code is compute-intensive & designed for workstations or HPC nodes (higher-end g
 
 ## Preprocessing pipelines
 - [*Preprocessing for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Preprocessing-for-intracranial-EEG)
+- [*Preprocessing for scalp EEG*](https://github.com/kevmtan/electroCUDA/wiki/2b.-Preprocessing-for-scalp-EEG)
 
 ## Single-subject analyses
 

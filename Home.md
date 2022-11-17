@@ -1,4 +1,4 @@
-**⚠️ &nbsp; Code is not yet validated & peer-reviewed for general use**
+**⚠️ &nbsp; Code not yet validated & peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
 ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but is currently tailored for intracranial EEG (ECoG/sEEG).

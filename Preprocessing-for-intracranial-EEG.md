@@ -1,4 +1,4 @@
-<a href="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg"><img src="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg?raw=true" alt="Summary statistics of a highly-localized neuronal source decomposed by electroCUDA" width="800"/></a>
+<a href="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg?raw=true"><img src="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg?raw=true" alt="Summary statistics of a highly-localized neuronal source decomposed by electroCUDA" width="800"/></a>
 <br><sub> Summary statistics of an independent neuronal source decomposed by electroCUDA </sub>
 
 Anatomical preprocessing first uses the iElvis Freesurfer pipeline before import to electoCUDA. EEG preprocesing & analysis is all performed in electroCUDA, which contains modified code from the cited packages/papers. All external code modified for hardware acceleration & other compute optimizations. Some external code modified with feature enhancements & bug fixes.

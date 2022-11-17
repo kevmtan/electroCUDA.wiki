@@ -21,7 +21,7 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 Code is compute-intensive & designed for workstations or HPC nodes (higher-end gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
-- [*Preprocessing for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/2.1-Preprocessing-for-intracranial-EEG)
+- [*Preprocessing for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Preprocessing-for-intracranial-EEG)
 
 ## Single-subject analyses
 

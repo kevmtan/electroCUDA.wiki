@@ -1,4 +1,6 @@
-ElectroCUDA is intended for workstations & HPC nodes (higher-end gaming PCs might suffice). For better performance, run Matlab without IDE `matlab -nodisplay` or use the [Matlab compiler](https://www.mathworks.com/products/compiler.html). Matlab IDE is the best & worst feature of Matlab: amazing for visualization & development but can be a huge performance bottleneck.
+ElectroCUDA is intended for workstations & HPC nodes (higher-end gaming PCs might suffice). 
+
+For better performance, run Matlab without IDE `matlab -nodisplay` or use the [Matlab compiler](https://www.mathworks.com/products/compiler.html).
 
 ## Development environment
 
@@ -19,7 +21,7 @@ These dependencies have been modified & integrated into the main source code [`~
 - [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
 - [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
 - [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
-- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - modified bad channel classifier. **Need to train on your machine** using provided training data, see [`~/electroCUDA/lib/ec_ImaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ec_ImaGIN/ec_setup_ImaGIN.m)
+- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - modified bad channel classifier. **Need to train on your machine** see [`~/electroCUDA/lib/ec_ImaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ec_ImaGIN/ec_setup_ImaGIN.m)
 
 ### Included dependencies
 Remove packages that you already have from [`~/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs

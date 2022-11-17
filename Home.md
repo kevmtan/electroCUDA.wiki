@@ -3,6 +3,8 @@
 
 ElectroCUDA has been developed using human electrophysiological data from Stanford Medical Center, Beijing Tian Tan Hospital & Carnegie Mellon University (50+ intracranial EEG subjects, 20+ scalp EEG subjects; 128-256 electrodes/subject).
 
+Routines are intended for any multichannel field potential recordings (LFP/EEG/MEG), but are currently tailored for intracranial EEG (ECoG/sEEG).
+
 See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet an extremely early version).
 
 ## Design principles
@@ -15,8 +17,6 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 
 ## Setup and usage
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)
-
-ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but is currently tailored for intracranial EEG (ECoG/sEEG).
 
 Code is compute-intensive and designed for workstations & HPC nodes (higher-end gaming PCs might suffice). GPU functionality can be disabled in most functions as it requires an Nvidia CUDA GPU.
 

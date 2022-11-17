@@ -28,6 +28,7 @@ Code is compute-intensive & designed for workstations or HPC nodes (higher-end g
 - [*Intracranial EEG single-subject analyses*](https://github.com/kevmtan/electroCUDA/wiki/3a.-Intracranial-EEG-single-subject-analyses)
 
 ## Group analyses
+- [*Intracranial EEG group analyses*](https://github.com/kevmtan/electroCUDA/wiki/4a.-Intracranial-EEG-group-analyses)
 
 ## Visualization 
 - Main page: [*Visualization*](https://github.com/kevmtan/electroCUDA/wiki/5.-Visualization)

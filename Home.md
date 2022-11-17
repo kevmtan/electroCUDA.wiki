@@ -1,4 +1,4 @@
-# electroCUDA wiki (under construction!)
+## electroCUDA wiki (under construction!)
 <a href="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg?raw=true"><img src="https://github.com/kevmtan/electroCUDA/blob/master/wiki/s38_ic84_spec.jpg?raw=true" alt="Summary statistics of a highly-localized neuronal source decomposed by electroCUDA" width="480"/></a>
 <br><sub> Summary statistics of an independent neuronal source </sub>
 

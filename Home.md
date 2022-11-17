@@ -8,7 +8,7 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 
 [Open science](https://science.nasa.gov/open-science-overview) principles are followed by electroCUDA and its dependencies, with the exception of Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures.
 
-[Modular programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & external interoperability. Many functions can be mix-and-matched with other ephysio packages with minimal editing, though this can reduce performance/validity. Higher-level functions use modular call stacks with layered hardware acceleration consisting of some combination of: 1) [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html), and 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
+[Modular programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & external interoperability. Many functions can be mix-and-matched with other ephysio packages with minimal editing, though this can reduce performance/validity. Higher-level functions use modular call stacks with layered hardware acceleration consisting of some combination of: 1) [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
 
 ## Setup and usage
 - See main page: *[[Setup and usage]]*
@@ -33,8 +33,7 @@ Currently documented are functions for plotting cortical meshes, electrodes, and
 
 ## Acknowledgements
 
-### Code contributors
-electroCUDA uses lots of code or algorithmic concepts from the following colleagues, to whom I owe many many thanks. 
+electroCUDA uses lots of code, algorithmic concepts, or data from the following colleagues. I owe them many thanks:
 
 - **Stanford – [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
     - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ) & [Josef Parvizi](https://profiles.stanford.edu/josef-parvizi)

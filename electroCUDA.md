@@ -1,6 +1,5 @@
-**⚠️  electroCUDA wiki is under construction  ⚠️**
-<br><br>
-**⚠️  electroCUDA is not yet tested or recommended for mass public use  ⚠️**
+**⚠️ Wiki is under construction ⚠️**
+<br>**⚠️ Code not yet tested or recommended for mass public use ⚠️**
 
 See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet a very early version).
 

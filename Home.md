@@ -1,4 +1,6 @@
-!!! -- Wiki is under construction --- !!!
+# electroCUDA wiki (under construction!)
+
+See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet a very early version).
 
 ## Design principles
 
@@ -34,17 +36,17 @@ Currently documented are functions for plotting cortical meshes, electrodes, and
 ### Code contributors
 electroCUDA uses lots of code or algorithmic concepts from the following colleagues, to whom I owe many many thanks. 
 
-- **Stanford - [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
-    - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ), Clara Sava-Segal, Serdar Akkol
+- **Stanford – [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
+    - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ) & [Josef Parvizi](https://profiles.stanford.edu/josef-parvizi)
 
-- **UCSD - [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
+- **Carnegie Mellon – [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
+    - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/), [John Pyles](https://psych.uw.edu/people/9200) & Kegan Landfair
+
+- **UCSD – [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
     - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline) & EEGLAB team
 
-- **École normale supérieure - [Laboratoire des Systèmes Perceptifs](https://lsp.dec.ens.fr/fr)**
+- **École normale supérieure – [Laboratoire des Systèmes Perceptifs](https://lsp.dec.ens.fr/fr)**
     - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
-
-- **Carnegie Mellon - [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
-    - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), Kegan Landfair, [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/)
 
 ### Funding
 This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604

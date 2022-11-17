@@ -12,7 +12,7 @@ Linux users: I highly recommend [kernel 6.0](https://arstechnica.com/gadgets/202
 All dependencies are free & open-source except for Matlab & CUDA. I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures. Python & R are currently out of the question: can't compete with the [FLOPS](https://en.wikipedia.org/wiki/FLOPS) of Matlab or Julia.
 
 ### Integrated dependencies
-These dependencies have been modified & integrated into the main source code ['~/src'](https://github.com/kevmtan/electroCUDA/tree/master/src) or pre-compilation source code ['~/bin/private'](https://github.com/kevmtan/electroCUDA/tree/master/bin/private)
+These dependencies have been modified & integrated into the main source code [`~/src`](https://github.com/kevmtan/electroCUDA/tree/master/src) or pre-compilation source code [`~/bin/private`](https://github.com/kevmtan/electroCUDA/tree/master/bin/private)
 - [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations. Precompiled binaries are included as a last resort
 - [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
 - [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools

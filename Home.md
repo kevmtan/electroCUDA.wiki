@@ -39,7 +39,7 @@ electroCUDA uses lots of code, algorithmic concepts, or data from the following 
     - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ) & [Josef Parvizi](https://profiles.stanford.edu/josef-parvizi)
 
 - **Carnegie Mellon – [TarrLab](https://sites.google.com/andrew.cmu.edu/tarrlab/)**
-    - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/), [John Pyles](https://psych.uw.edu/people/9200) & Kegan Landfair
+    - [Ying Yang](https://scholar.google.com/citations?user=_yDpJ2MAAAAJ), [Daniel Leeds](http://www.cs.cmu.edu/~dleeds/), [John Pyles](https://psych.uw.edu/people/9200), Kegan Landfair & [Michael Tarr](https://sites.google.com/andrew.cmu.edu/tarrlab/people/michael-j-tarr)
 
 - **UCSD – [Schwartz Center for Computational Neuroscience](https://sccn.ucsd.edu/)**
     - [Jason Palmer](https://sccn.ucsd.edu/~jason/), [Makoto Miyakoshi](https://sccn.ucsd.edu/wiki/Makoto%27s_preprocessing_pipeline) & EEGLAB team

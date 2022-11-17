@@ -3,7 +3,7 @@
 
 ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but is currently tailored for intracranial EEG (ECoG/sEEG).
 
-Development is based on human electrophysiological data from Stanford Medical Center, Beijing Tian Tan Hospital & Carnegie Mellon University (50+ intracranial EEG subjects, 20+ scalp EEG subjects; 128-256 electrodes/subject). Microelectrode LFPs & MEG data would be appreciated for further development & validation.
+Development is based on human electrophysiological data from Stanford Medical Center, Beijing Tian Tan Hospital & Carnegie Mellon University (50+ intracranial EEG subjects, 20+ scalp EEG subjects; 128-256 electrodes/subject). Microelectrode LFP or MEG data would be appreciated for further development & validation.
 
 See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet an extremely early version).
 

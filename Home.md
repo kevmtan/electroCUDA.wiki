@@ -25,9 +25,7 @@ Code is compute-intensive & designed for workstations or HPC nodes (higher-end g
 - [*Preprocessing for scalp EEG*](https://github.com/kevmtan/electroCUDA/wiki/2b.-Preprocessing-for-scalp-EEG)
 
 ## Single-subject analyses
-
-### Summary statistics
-The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob/master/src/stats/ec_summaryStats_sbjCh.m) calculates baselined single-trial timecourses & summary statistics across individual channels or ICs. This can be done for field potentials, continuous spectra, discrete spectral bands, or any combination thereof.
+- [*Single-subject analyses for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/3a.-Single-subject-analyses-for-intracranial-EEG)
 
 ## Group analyses
 

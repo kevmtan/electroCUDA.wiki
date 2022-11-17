@@ -13,12 +13,12 @@ See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first
 [Modular programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & external interoperability. Many functions can be mix-and-matched with other ephysio packages with minimal editing, though this can reduce performance/validity. Higher-level functions use modular call stacks with layered hardware acceleration consisting of some combination of: 1) [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), 2) [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), 3) [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), 4) [GPU parallelization](https://www.mathworks.com/help/parallel-computing/run-matlab-functions-on-a-gpu.html), 5) [CPU threaded parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & 6) [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
 
 ## Setup and usage
-- See main page: *[[Setup and usage]]*
+- Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)
 
 ElectroCUDA is designed for workstations & HPC nodes (higher-end gaming PCs might suffice). GPU functionality can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
-- [[Preprocessing for intracranial EEG]]
+- [*Preprocessing for intracranial EEG*](https://github.com/kevmtan/electroCUDA/wiki/2.1-Preprocessing-for-intracranial-EEG)
 
 ## Single-subject analyses
 
@@ -28,7 +28,7 @@ The function [ec_summaryStats_sbjCh](https://github.com/kevmtan/electroCUDA/blob
 ## Group analyses
 
 ## Visualization 
-- See main page: [[Visualization]]
+- Main page: [*Visualization*](https://github.com/kevmtan/electroCUDA/wiki/5.-Visualization)
 
 Currently documented are functions for plotting cortical meshes, electrodes, and summary statistics. More to come.
 

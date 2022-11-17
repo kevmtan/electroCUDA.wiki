@@ -15,13 +15,15 @@ All dependencies are free & open-source except for Matlab & CUDA. I hope to go f
 
 ### Integrated dependencies
 These dependencies have been modified & integrated into the main source code [`~/src`](https://github.com/kevmtan/electroCUDA/tree/master/src) or pre-compilation source code [`~/bin/private`](https://github.com/kevmtan/electroCUDA/tree/master/bin/private)
-- [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) - Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations. Precompiled binaries are included as a last resort
-- [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) - robust & nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
-- [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) - EEG preprocessing tools
-- [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) - adaptive powerline denoising
-- [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) - adaptive nonstationary denoising of field potential recordings
-- [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) - anatomical preprocessing for intracranial electrodes
-- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) - modified bad channel classifier. **Need to train on your machine** see [`~/electroCUDA/lib/ec_ImaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ec_ImaGIN/ec_setup_ImaGIN.m)
+- [ImaGIN](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5819872/) – iEEG bad channel classifier. **You must train on your machine**, see [`~/electroCUDA/lib/ec_ImaGIN`](https://github.com/kevmtan/electroCUDA/blob/master/lib/ec_ImaGIN/ec_setup_ImaGIN.m)
+- [CUDAICA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3395116/) – Infomax ICA with GPU acceleration (20x faster than CPU). You should [recompile on your machine](https://github.com/aojeda/misc_scripts/blob/master/install_cudaica.md) for hardware optimizations. Precompiled binaries are included as a last resort
+- [AMICA](https://doi.org/10.1016/j.neuroimage.2018.08.001) – robust & nonstationary ICA with adaptive mixtures, better than Infomax but slow (CPU only, working on CUDA implementation)
+- [NoiseTools](http://audition.ens.fr/adc/NoiseTools/) – EEG preprocessing tools
+- [Zapline Plus](https://pubmed.ncbi.nlm.nih.gov/35278015/) – adaptive electrical powerline denoising (e.g. 50hz/60hz AC currrent)
+- [Artifact Subspace Reconstruction (ASR)](https://doi.org/10.1109/embc.2018.8512547) – adaptive nonstationary denoising of field potential recordings
+- [iELVis](https://doi.org/10.1016/j.jneumeth.2017.01.022) – anatomical preprocessing for intracranial electrodes
+- [Image Similarity Toolbox](https://doi.org/10.1167/13.13.25) – Analyze visual similarity of stimuli images
+
 
 ### Included dependencies
 Remove packages that you already have from [`~/deps`](https://github.com/kevmtan/electroCUDA/tree/master/deps) and set paths for existing installs

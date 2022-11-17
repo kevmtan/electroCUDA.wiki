@@ -59,6 +59,7 @@ Set directories in ['~/user/AddPaths.m'](https://github.com/kevmtan/electroCUDA/
 - path_cudaica – full path to CUDAICA executable binary (compiled)
 
 ### Code
+Directories within [`~/dirCode`](https://github.com/kevmtan/electroCUDA/tree/master/):
 - /bin – compiled binaries
 - /deps – included dependencies
 - /lib – included libraries

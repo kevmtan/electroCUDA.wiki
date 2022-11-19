@@ -1,14 +1,11 @@
 **⚠️ &nbsp; Code not yet validated or peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA development has been focused on human intracranial electrophysiology, particularly high-density ECoG & SEEG recordings. However, algorithms are meant to be broadly applicable for any multichannel field potential recordings (LFPs/EEG/MEG/etc).
+ElectroCUDA development has been focused on human intracranial electrophysiology, particularly using ECoG & SEEG. However, algorithms are meant to be broadly applicable for any multichannel field potential recordings (LFPs/EEG/MEG/etc).
 
-ElectroCUDA has been used on nearly every millimeter of the cortical surface, alongside many subcortical regions. This was made possible by generous access to large neurosurgical datasets from [Stanford Medical Center](https://med.stanford.edu/neurology.html) & [Beijing Tiantan Hospital](https://cbtn.org/institutions/beijing-tiantan-hospital-neurosurgery-center-beijing-china). Code has also been used for several dozen scalp EEG subjects (healthy undergraduates) from [Carnegie Mellon University](https://www.cmu.edu/ni/index.html). Nevertheless, much more work & validation is needed before I can recommend this for general use. 
+Code was developed using data from 100+ neurosurgical patients & 25+ scalp EEG subjects. However, code has not yet been formally validated so proceed with extreme caution.
 
-
-Algorithms have been developed & tested using data from over 100 neurosurgical patients, along with a few dozen scalp EEG subjects. (128~256 electrodes per subject). As such, electroCUDA has been used on nearly every millimeter of the cortical surface, alongside many subcortical regions.
-
-See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for the first peer-reviewed paper using electroCUDA (albiet an extremely early version).
+See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed results using very early electroCUDA code.
 
 ## Design principles
 

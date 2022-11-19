@@ -1,7 +1,7 @@
 **⚠️ &nbsp; Code not yet validated or peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA development has focused on human intracranial electrophysiology (ECoG & SEEG). However, algorithms are meant to be broadly applicable for any multichannel field potential data (LFPs/EEG/MEG/etc).
+ElectroCUDA is intended to be broadly applicable for any multichannel field potential recordings (LFPs/EEG/MEG). However, development has focused on human intracranial electrophysiology thus far (ECoG & SEEG).
 
 Code was developed using data from 100+ neurosurgical patients (whole-brain millimeter coverage) & 25+ scalp EEG subjects. Nevertheless, use extreme caution as code not yet formally evaluated
 

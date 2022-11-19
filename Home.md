@@ -3,7 +3,7 @@
 
 ElectroCUDA development has been focused on human intracranial electrophysiology, particularly using ECoG & SEEG. However, algorithms are meant to be broadly applicable for any multichannel field potential data (LFPs/EEG/MEG/etc).
 
-ElectroCUDA has sampled nearly every millimeter of cortex: code was developed using data from 100+ neurosurgical patients & 25+ scalp EEG subjects (128~256 electrodes each). NOTE: code not yet formally evaluated, proceed with extreme caution
+ElectroCUDA has sampled nearly every millimeter of cortex: code was developed using data from 100+ neurosurgical patients & 25+ scalp EEG subjects (128~256 electrodes each). Nevertheless, use extreme caution as code not yet formally evaluated
 
 See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using initial electroCUDA code
 

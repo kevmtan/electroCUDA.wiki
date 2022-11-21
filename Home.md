@@ -55,7 +55,7 @@ ElectroCUDA uses lots of code, algorithmic concepts, or data from the following 
 ### Data
 ElectroCUDA was developed using data from:
 - [Stanford Neurology](https://med.stanford.edu/neurology.html)
-- [Beijing Neurological Institute)(http://www.bjni.org.cn/0/b5/shenwaixueyuan)
+- [Beijing Neurological Institute](http://www.bjni.org.cn/0/b5/shenwaixueyuan)
 - [Carnegie Mellon Neuroscience Institute](https://www.cmu.edu/ni/)
 
 ### Funding

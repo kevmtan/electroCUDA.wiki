@@ -38,7 +38,7 @@ Currently documented are functions for plotting cortical meshes, electrodes, and
 
 ## Acknowledgements
 
-electroCUDA uses lots of code, algorithmic concepts, or data from the following colleagues. I owe them many thanks:
+ElectroCUDA uses lots of code, algorithmic concepts, or data from the following colleagues. I owe them many thanks:
 
 - **Stanford – [Laboratory of Behavioral and Cognitive Neuroscience](https://med.stanford.edu/parvizi-lab.html)**
     - [Pedro Pinhiero-Chagas](https://pinheirochagas.com/), [Amy Daitch](https://scholar.google.com/citations?hl=en&user=ywGnBx8AAAAJ) & [Josef Parvizi](https://profiles.stanford.edu/josef-parvizi)
@@ -51,6 +51,12 @@ electroCUDA uses lots of code, algorithmic concepts, or data from the following 
 
 - **École normale supérieure – [Laboratoire des Systèmes Perceptifs](https://lsp.dec.ens.fr/fr)**
     - [Alain de Cheveigné](http://audition.ens.fr/adc/) & NoiseTools team
+
+### Data
+ElectroCUDA was developed using data from:
+- [Stanford Neurology](https://med.stanford.edu/neurology.html)
+- [Beijing Neurological Institute] (http://www.bjni.org.cn/0/b5/shenwaixueyuan/)
+- [Carnegie Mellon Neuroscience Institute](https://www.cmu.edu/ni/)
 
 ### Funding
 This work was supported by National Science Foundation Graduate Research Fellowship DGE-1650604 and Department of Defense Grant 13RSA281.

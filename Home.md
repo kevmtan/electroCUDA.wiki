@@ -5,7 +5,7 @@ ElectroCUDA is intended to be broadly applicable for any multichannel field pote
 
 Code was developed using data from 100+ neurosurgical patients (whole-brain millimeter coverage) & 25+ scalp EEG subjects. Nevertheless, use extreme caution as code not yet formally evaluated
 
-See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using initial electroCUDA code
+See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using pre-release electroCUDA
 
 ## Design principles
 

@@ -1,7 +1,9 @@
 **⚠️ &nbsp; Code not yet validated or peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA is intended to be broadly applicable for any multichannel field potential recordings (LFPs/EEG/MEG). However, development has focused on human intracranial electrophysiology thus far (ECoG & SEEG).
+ElectroCUDA – robust preprocessing & analysis for electrophysiology. Core features include noise-resistant signal processing, robust statistics & extensive hardware acceleration.
+
+ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but development has focused on intracranial EEG (ECoG/sEEG) thus far.
 
 Code was developed using data from 100+ neurosurgical patients (whole-brain millimeter coverage) & 25+ scalp EEG subjects. See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using a very early version of electroCUDA
 

@@ -18,7 +18,7 @@ Code was developed using data from 100+ neurosurgical patients (whole-brain mill
 ## Setup and usage
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)
 
-Code is compute-intensive & designed for workstations or HPC nodes (higher-end gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
+Code is compute-intensive & designed for workstations or HPC nodes (gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
 - [*Intracranial EEG preprocessing*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Intracranial-EEG-preprocessing)

@@ -1,11 +1,11 @@
 **⚠️ &nbsp; Code not yet validated or peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA – robust preprocessing & analysis for electrophysiology. Core features include noise-resistant signal processing, robust statistics & extensive hardware acceleration.
+ElectroCUDA – robust preprocessing & analysis for electrophysiology. Core features include noise-resistant signal processing, robust statistics & extensive hardware acceleration (GPU & CPU).
 
 ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but development has focused on intracranial EEG (ECoG/sEEG) thus far.
 
-Code was developed using data from 100+ neurosurgical patients (whole-brain millimeter coverage) & 25+ scalp EEG subjects. See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using a very early version of electroCUDA
+Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+ scalp EEG subjects. See [Tan et al., 2022](https://doi.org/10.1038/s41467-022-29510-2) for peer-reviewed ECoG results using a very early version of electroCUDA
 
 ## Design principles
 
@@ -19,6 +19,8 @@ Code was developed using data from 100+ neurosurgical patients (whole-brain mill
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)
 
 Code is compute-intensive & designed for workstations or HPC nodes (gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
+
+Routines are highly automated and avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
 
 ## Preprocessing pipelines
 - [*Intracranial EEG preprocessing*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Intracranial-EEG-preprocessing)

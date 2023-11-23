@@ -15,7 +15,7 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 [Modular programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & external interoperability. Many functions can be mix-and-matched with other ephysio packages with minimal editing (caution: may reduce validity & performance). Routines use modular call stacks with layered hardware acceleration involving some combination of: [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), [CPU thread parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
 
-Routines are highly automated and avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
+Routines are [highly automated](https://www.make.com/en/blog/automated-data-processing) and avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
 
 ## Setup and usage
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)

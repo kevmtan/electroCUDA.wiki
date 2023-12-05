@@ -66,7 +66,7 @@ ElectroCUDA was developed using data from:
 - [Carnegie Mellon Neuroscience Institute](https://www.cmu.edu/ni/)
 
 ### Funding
-We are grateful for public financial support from US taxpayers. This work is supported by National Science Foundation Graduate Research Fellowship DGE-1650604 and Department of Defense Grant 13RSA281.
+We are grateful for public financial support from the United States government. This work is supported by National Science Foundation Graduate Research Fellowship DGE-1650604 and Department of Defense Grant 13RSA281.
 
 ## Legal
 

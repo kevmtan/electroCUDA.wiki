@@ -22,6 +22,8 @@ Routines are [highly automated](https://www.make.com/en/blog/automated-data-proc
 ## Setup and usage
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)
 
+Code is Matlab-based with calls to compiled CUDA, C/C++ & Fortran binaries. User-friendly wrappers abstract away all non-Matlab operations.
+
 Code is compute-intensive & designed for workstations or HPC nodes (gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines

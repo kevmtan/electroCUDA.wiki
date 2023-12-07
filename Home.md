@@ -27,7 +27,7 @@ Code is Matlab-based with calls to compiled CUDA, C/C++ & Fortran binaries. User
 Code is compute-intensive & designed for workstations or HPC nodes (gaming PCs might suffice). GPU acceleration can be disabled in most functions as it requires an Nvidia CUDA GPU.
 
 ## Preprocessing pipelines
-- [*Intracranial EEG preprocessing*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Intracranial-EEG-preprocessing)
+- [*Intracranial EEG preprocessing*](https://github.com/kevmtan/electroCUDA/wiki/2a.-Intracranial-EEG-preprocessing) (includes theoretical overview)
 - [*Scalp EEG preprocessing*](https://github.com/kevmtan/electroCUDA/wiki/2b.-Scalp-EEG-preprocessing)
 
 ## Single-subject analyses

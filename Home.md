@@ -11,7 +11,7 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 [Open science](https://science.nasa.gov/open-science-overview) compliance guarantees transparent & replicable workflows
 
-[Robust](https://en.wikipedia.org/wiki/Robust_statistics) signal processing, statistics & machine learning improve data quality & analytic inference
+[Robust](https://en.wikipedia.org/wiki/Robust_statistics) signal processing/statistics/machine learning improve data quality & analytic inference
 
 [Highly automated](https://www.make.com/en/blog/automated-data-processing) routines mitigate human error & bias
 

@@ -11,7 +11,7 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 [Open science](https://science.nasa.gov/open-science-overview) principles enable transparent and replicable analyses
 
-[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles are central to electroCUDA. This mitigates noise, outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
+[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles mitigate noise, outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
 
 [Highly automated](https://www.make.com/en/blog/automated-data-processing) routines avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
 

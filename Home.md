@@ -9,15 +9,15 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 ## Design principles
 
+[Open science](https://science.nasa.gov/open-science-overview) principles enable transparent and replicable analyses
+
 [Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistical & signal processing principles are central to electroCUDA. This mitigates noise, outliers & overfitting while improving SNR, feature extraction, statistical inference & hypothesis testing.
 
-[Open science](https://science.nasa.gov/open-science-overview) principles are followed by electroCUDA and its dependencies with the notable exception of Matlab & CUDA (free-ish but proprietary). I hope to go fully open-source by switching to [Julia](https://julialang.org/) as it matures.
+[Highly automated](https://www.make.com/en/blog/automated-data-processing) routines avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
 
 [Modular functional programming](https://en.wikipedia.org/wiki/Modular_programming) principles improve electroCUDA's performance & external interoperability. Many functions can be mix-and-matched with other ephysio packages with minimal editing (caution: may reduce validity & performance). 
 
-Layered hardware acceleration involving some combination of: [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), [CPU thread parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
-
-[Highly automated](https://www.make.com/en/blog/automated-data-processing) routines avoid manual workflows aside from exploration & testing; manual interaction can introduce human error/bias in preprocessing & analysis.
+Layered hardware acceleration dramatically improves compute performance, involving some combination of: [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), [CPU thread parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html).
 
 ## Setup and usage
 - Main page: [*Setup and usage*](https://github.com/kevmtan/electroCUDA/wiki/1.-Setup-and-usage)

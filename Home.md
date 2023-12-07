@@ -13,7 +13,7 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 [Noise-resistant](https://en.wikipedia.org/wiki/Noise_reduction) signal processing improves data quality & SNR
 
-[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistics/machine learning improves analytic inference & generalization
+[Robust](https://en.wikipedia.org/wiki/Robust_statistics) statistics & machine learning improves analytic inference
 
 [Highly automated](https://www.make.com/en/blog/automated-data-processing) routines mitigate human error & bias
 

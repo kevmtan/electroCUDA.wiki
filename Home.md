@@ -15,7 +15,7 @@ Code was developed using data from 100+ neurosurgical patients (ECoG/sEEG) & 25+
 
 [Highly automated](https://www.make.com/en/blog/automated-data-processing) routines mitigate human error & bias
 
-[Modular functional programming](https://en.wikipedia.org/wiki/Modular_programming) improve electroCUDA's performance & facilitate easy interoperability with other software
+[Modular functional programming](https://en.wikipedia.org/wiki/Modular_programming) facilitates easy interoperability with other software
 
 Layered hardware acceleration dramatically improves compute performance & involves some combination of: [compiled CUDA binaries](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html), [GPU vectorization](https://www.mathworks.com/help/parallel-computing/gpuarray.arrayfun.html), [CPU vectorization](https://www.mathworks.com/help/matlab/matlab_prog/vectorization.html), [CPU thread parallelization](https://www.mathworks.com/help/parallel-computing/parallel.threadpool.html) & [CPU process parallelization](https://www.mathworks.com/help/parallel-computing/choose-between-thread-based-and-process-based-environments.html)
 

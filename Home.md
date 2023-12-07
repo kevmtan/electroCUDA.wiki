@@ -1,7 +1,7 @@
 **⚠️ &nbsp; Code not yet validated or peer-reviewed for general use**
 <br> **⚠️ &nbsp; Wiki is under construction**
 
-ElectroCUDA – preprocessing & analysis for electrophysiology. Core features include noise-resistant signal processing, robust statistics & extensive hardware acceleration (GPU/x86-ext).
+ElectroCUDA – preprocessing & analysis for electrophysiology. Core features include noise-resistant signal processing, robust statistics & extensive hardware acceleration (GPU/x86).
 
 ElectroCUDA is intended for any multichannel field potential recordings (LFP/EEG/MEG), but development has focused on intracranial EEG (ECoG/sEEG) thus far.
 
